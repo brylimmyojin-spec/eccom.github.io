@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TikTok Shop Promotions &amp; Campaigns Calculator | PH Marketplace Fee &amp; Margin Calculator</title>
+  <meta name="description" content="Official TikTok Shop Philippines Seller Center promotion stacking, campaign price, Flash Deal, Buy More Save More, Seller Voucher, Co-Funded subsidy, Affiliate commission, and profit calculator.">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Custom Styles -->
+  <link href="./css/styles.css" rel="stylesheet">
+
+  <style>
+    .tt-promo-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+    .tt-promo-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.65rem 0.45rem;
+      border-radius: 0.75rem;
+      border: 1.5px solid var(--bs-border-color);
+      background-color: var(--bs-body-bg);
+      color: var(--bs-body-color);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .tt-promo-tab > * {
+      pointer-events: none;
+    }
+    .tt-promo-tab i {
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+      color: var(--bs-secondary-color);
+      transition: color 0.16s ease;
+    }
+    .tt-promo-tab .promo-tab-title {
+      font-size: 0.79rem;
+      font-weight: 700;
+      line-height: 1.15;
+    }
+    .tt-promo-tab .promo-tab-sub {
+      font-size: 0.65rem;
+      color: var(--bs-secondary-color);
+      margin-top: 0.15rem;
+    }
+    .tt-promo-tab:hover {
+      border-color: rgba(254, 44, 85, 0.55);
+      background-color: rgba(254, 44, 85, 0.04);
+      transform: translateY(-1px);
+    }
+    .tt-promo-tab.active {
+      border-color: var(--tiktok-color);
+      background: linear-gradient(145deg, rgba(254, 44, 85, 0.13) 0%, rgba(254, 44, 85, 0.04) 100%);
+      box-shadow: 0 3px 10px rgba(254, 44, 85, 0.18);
+    }
+    .tt-promo-tab.active i,
+    .tt-promo-tab.active .promo-tab-title {
+      color: var(--tiktok-color);
+    }
+    [data-bs-theme="dark"] .tt-promo-tab.active {
+      background: linear-gradient(145deg, rgba(254, 44, 85, 0.24) 0%, rgba(254, 44, 85, 0.08) 100%);
+    }
+    .driver-tiktok {
+      border-color: rgba(254, 44, 85, 0.35) !important;
+      background: linear-gradient(145deg, rgba(254, 44, 85, 0.06), transparent);
+    }
+    .stack-step-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.22rem 0.6rem;
+      border-radius: 50rem;
+      border: 1px solid var(--bs-border-color);
+      background-color: var(--bs-body-bg);
+    }
+    .stack-step-pill.active-step {
+      border-color: rgba(254, 44, 85, 0.45);
+      background-color: rgba(254, 44, 85, 0.1);
+      color: var(--tiktok-color);
+    }
+    .tt-chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.2rem 0.55rem;
+      border-radius: 50rem;
+      border: 1px solid var(--bs-border-color);
+      background-color: var(--bs-body-bg);
+      color: var(--bs-body-color);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .tt-chip:hover {
+      border-color: var(--tiktok-color);
+      color: var(--tiktok-color);
+      background-color: rgba(254, 44, 85, 0.06);
+    }
+    .tt-waterfall-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.42rem 0;
+      border-bottom: 1px dashed var(--bs-border-color);
+      font-size: 0.87rem;
+    }
+    .tt-waterfall-row:last-child {
+      border-bottom: none;
+    }
+    .tt-waterfall-row.total-row {
+      border-top: 2px solid var(--bs-border-color);
+      border-bottom: none;
+      padding-top: 0.65rem;
+      margin-top: 0.25rem;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+    .tt-copy-toast {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 1090;
+    }
+    .tt-copy-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .simulator-sidebar .form-select-sm {
+      height: 31px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    @media (max-width: 576px) {
+      .tt-promo-tabs { gap: 0.35rem; }
+      .tt-promo-tab { padding: 0.55rem 0.25rem; }
+      .tt-promo-tab .promo-tab-sub { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar navbar-expand-lg app-navbar sticky-top shadow-sm py-2">
+      <div class="container-fluid px-3 px-md-4 px-xl-5">
+        <a class="navbar-brand d-flex align-items-center gap-2 py-1 text-decoration-none flex-shrink-0" href="index.html">
+          <span class="brand-flag">🇵🇭</span>
+          <div class="d-flex flex-column lh-1">
+            <span class="brand-title fw-bold">PH Marketplace</span>
+            <span class="brand-subtitle text-body-secondary">Fee &amp; Margin Calculator</span>
+          </div>
+        </a>
+        <button class="navbar-toggler border-0 shadow-none px-2 py-1" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-3 align-items-lg-center">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-calculator"></i>Pricing
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="index.html"><i class="bi bi-calculator-fill"></i>Pricing Simulator (Single)</a></li>
+                <li><a class="dropdown-item" href="bulk-pricing.html"><i class="bi bi-table"></i>Bulk Multi-Line Pricing</a></li>
+                <li><a class="dropdown-item" href="unit-converter.html"><i class="bi bi-rulers"></i>Unit &amp; Pack Converter</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-tags"></i>Promos
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="discount-calculator.html"><i class="bi bi-tags-fill"></i>Shopee: Discount &amp; Bundle</a></li>
+                <li><a class="dropdown-item" href="voucher-calculator.html"><i class="bi bi-ticket-perforated-fill"></i>Shopee: Vouchers &amp; Coins</a></li>
+                <li><a class="dropdown-item" href="campaign-calculator.html"><i class="bi bi-megaphone-fill"></i>Shopee: Campaigns &amp; Flash</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item active" href="tiktok-campaigns.html"><i class="bi bi-tiktok"></i>TikTok: Promos &amp; Campaigns</a></li>
+              </ul>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="comparison.html"><i class="bi bi-bar-chart-line"></i>Comparison</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="roas-calculator.html"><i class="bi bi-graph-up-arrow"></i>ROAS &amp; Ads</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="expenses.html"><i class="bi bi-cash-coin"></i>Expenses</a>
+            </li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="bi bi-journal-bookmark"></i>Guides &amp; Portals
+              </a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="opt-in-fees.html"><i class="bi bi-shield-check"></i>Opt-In Fees &amp; RTS</a></li>
+                <li><a class="dropdown-item" href="fee-reference.html"><i class="bi bi-journal-bookmark-fill"></i>Fee Reference</a></li>
+                <li><a class="dropdown-item" href="tax-guide.html"><i class="bi bi-bank"></i>Tax &amp; BIR Guide</a></li>
+                <li><a class="dropdown-item" href="bir-invoice-books.html"><i class="bi bi-journal-text"></i>BIR Invoice &amp; Books</a></li>
+                <li><a class="dropdown-item" href="digital-books.html"><i class="bi bi-journal-check"></i>Digital CRJ &amp; CDJ</a></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><a class="dropdown-item" href="seller-centers.html"><i class="bi bi-box-arrow-up-right"></i>Seller Portals</a></li>
+              </ul>
+            </li>
+          </ul>
+
+          <div class="d-flex align-items-center gap-2 pt-2 pt-lg-0 border-top border-lg-0 flex-shrink-0">
+            <a class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center" href="seller-centers.html" title="Seller Portals (Shopee, TikTok, Lazada)" aria-label="Seller Portals" style="width: 34px; height: 34px;">
+              <i class="bi bi-shop-window"></i>
+            </a>
+            <button class="btn btn-outline-secondary btn-sm rounded-pill d-flex align-items-center gap-1.5 px-3 py-1.5" id="themeToggle" type="button" title="Toggle dark/light mode">
+              <i class="bi bi-moon-stars-fill" id="themeIcon"></i>
+              <span id="themeText">Theme</span>
+            </button>
+            <a class="btn btn-outline-secondary btn-sm rounded-circle d-flex align-items-center justify-content-center" href="https://github.com/brylimmyojin-spec/eccom.github.io" target="_blank" rel="noopener" title="View Source on GitHub" style="width: 34px; height: 34px;">
+              <i class="bi bi-github"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container-fluid px-3 px-md-4 px-xl-5 py-3 py-xl-4 flex-grow-1">
+
+    <!-- Hero Header -->
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-end mb-4 gap-3">
+      <div>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+          <span class="badge badge-tiktok px-2.5 py-1 fw-semibold">
+            <i class="bi bi-tiktok me-1"></i>TikTok Shop PH Seller Center
+          </span>
+          <span class="badge bg-body-tertiary text-body-secondary border px-2.5 py-1" style="font-size:0.74rem;">
+            Official Stacking Order &bull; Campaign / Flash Deal &bull; BMSM &bull; Vouchers &bull; Affiliate
+          </span>
+        </div>
+        <h1 class="h2 mb-1 fw-bold">TikTok Shop Promotions &amp; Campaigns Price Calculator</h1>
+        <p class="text-body-secondary mb-0">
+          Simulate exact TikTok Shop PH buyer checkout prices, seller payouts, co-funded campaign subsidies, L30D guardrails, and target listing prices using official Seller Center fee and stacking rules.
+        </p>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <button class="btn btn-outline-primary btn-sm d-flex align-items-center gap-1.5 px-3 py-2" id="syncFromSimulatorBtn" type="button" title="Load Base Cost, Selling Price, and TikTok settings from Pricing Simulator">
+          <i class="bi bi-arrow-repeat"></i>
+          <span>Sync Simulator</span>
+        </button>
+        <button class="btn btn-primary btn-sm d-flex align-items-center gap-1.5 px-3 py-2 shadow-sm" id="snapshotBtn" type="button" title="Save TikTok campaign summary as PNG">
+          <i class="bi bi-camera-fill"></i>
+          <span>Save PNG</span>
+        </button>
+        <button class="btn btn-outline-secondary btn-sm d-flex align-items-center gap-1.5 px-2.5 py-2" id="resetBtn" type="button" title="Reset inputs to defaults">
+          <i class="bi bi-arrow-counterclockwise"></i>
+          <span class="d-none d-sm-inline">Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Workspace -->
+    <div class="row g-4" id="captureArea">
+
+      <!-- LEFT SIDEBAR: INPUTS -->
+      <div class="col-lg-5 col-xl-4">
+        <div class="card shadow-sm border-0 border-tiktok simulator-sidebar">
+          <div class="card-header bg-body-tertiary py-3 d-flex justify-content-between align-items-center">
+            <span class="fw-bold fs-6">
+              <i class="bi bi-tiktok me-2" style="color: var(--tiktok-color);"></i>TikTok Promo &amp; Price Setup
+            </span>
+            <span class="badge badge-tiktok" style="font-size:0.68rem;">PH Seller Rules</span>
+          </div>
+
+          <div class="card-body p-3 p-md-4">
+
+            <!-- STEP 1: Product Cost & Listing Price -->
+            <div class="pricing-hero-container p-3 mb-3">
+              <div class="d-flex align-items-center justify-content-between mb-2">
+                <div class="d-flex align-items-center gap-1.5">
+                  <span class="badge text-white px-2 py-1 fw-bold" style="font-size:0.66rem; background-color: var(--tiktok-color);">Step 1</span>
+                  <span class="fw-bold small text-body-emphasis">Product Cost &amp; Retail Price</span>
+                </div>
+                <span class="small text-body-secondary" id="regularProfitHint">Reg: ₱0.00</span>
+              </div>
+
+              <div class="row g-2">
+                <div class="col-6">
+                  <div class="pricing-driver-card p-2">
+                    <label for="baseCost" class="form-label fw-bold text-primary mb-1" style="font-size:0.76rem;">
+                      <i class="bi bi-box-seam-fill me-1"></i>Base Cost / pc
+                    </label>
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text bg-primary-subtle text-primary fw-bold">₱</span>
+                      <input type="number" class="form-control fw-bold" id="baseCost" value="120" min="0" step="0.01" inputmode="decimal">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-6">
+                  <div class="pricing-driver-card driver-tiktok p-2">
+                    <label for="retailPrice" class="form-label fw-bold mb-1" style="font-size:0.76rem; color: var(--tiktok-color);">
+                      <i class="bi bi-tag-fill me-1"></i>Retail Price / pc
+                    </label>
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text fw-bold" style="background-color: rgba(254,44,85,0.12); color: var(--tiktok-color);">₱</span>
+                      <input type="number" class="form-control fw-bold" id="retailPrice" value="299" min="0" step="0.01" inputmode="decimal">
+                    </div>
+                  </div>
+                </div>
+
+                <div class="col-4">
+                  <label for="orderQty" class="form-label small fw-semibold mb-1" style="font-size:0.73rem;">Order Qty</label>
+                  <input type="number" class="form-control form-control-sm fw-bold" id="orderQty" value="1" min="1" step="1" inputmode="numeric">
+                </div>
+                <div class="col-4">
+                  <label for="targetMargin" class="form-label small fw-semibold mb-1" style="font-size:0.73rem;">Target Margin</label>
+                  <div class="input-group input-group-sm">
+                    <input type="number" class="form-control fw-bold" id="targetMargin" value="20" min="0" max="80" step="0.5" inputmode="decimal">
+                    <span class="input-group-text">%</span>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <label for="l30dPrice" class="form-label small fw-semibold mb-1" style="font-size:0.73rem;" title="Lowest seller-funded price in the last 30 days (optional)">L30D Low (₱)</label>
+                  <input type="number" class="form-control form-control-sm" id="l30dPrice" value="" min="0" step="0.01" inputmode="decimal" placeholder="Optional">
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 2: Item-Level Promotion (Mutually Exclusive) -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-bold small text-body-emphasis">
+                <i class="bi bi-1-circle-fill me-1" style="color: var(--tiktok-color);"></i>Item-Level Price Promo
+              </span>
+              <span class="text-body-secondary" style="font-size:0.7rem;">Mutually exclusive per SKU</span>
+            </div>
+
+            <div class="tt-promo-tabs mb-3" id="promoTypeTabs" role="tablist" aria-label="TikTok Item-Level Promotion">
+              <button type="button" class="tt-promo-tab active" data-promo="discount" role="tab" aria-selected="true">
+                <i class="bi bi-percent"></i>
+                <span class="promo-tab-title">Product Discount</span>
+                <span class="promo-tab-sub">Seller Tool</span>
+              </button>
+              <button type="button" class="tt-promo-tab" data-promo="flash" role="tab" aria-selected="false">
+                <i class="bi bi-lightning-charge-fill"></i>
+                <span class="promo-tab-title">Flash Deal</span>
+                <span class="promo-tab-sub">Overrides Discount</span>
+              </button>
+              <button type="button" class="tt-promo-tab" data-promo="campaign" role="tab" aria-selected="false">
+                <i class="bi bi-megaphone-fill"></i>
+                <span class="promo-tab-title">Campaign</span>
+                <span class="promo-tab-sub">Mega / Co-Funded</span>
+              </button>
+            </div>
+
+            <!-- Item-Level Controls -->
+            <div class="p-3 rounded-3 border bg-body-tertiary mb-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <span class="fw-bold small" id="promoPanelTitle">Product Discount (Seller-Funded)</span>
+                <span class="badge badge-tiktok" style="font-size:0.64rem;" id="promoPanelBadge">Priority 2</span>
+              </div>
+
+              <div class="btn-group btn-group-sm w-100 mb-2" role="group" aria-label="Discount input mode">
+                <input type="radio" class="btn-check" name="itemDiscMode" id="itemModePct" value="pct" checked>
+                <label class="btn btn-outline-secondary" for="itemModePct">% Off</label>
+
+                <input type="radio" class="btn-check" name="itemDiscMode" id="itemModeAmt" value="amt">
+                <label class="btn btn-outline-secondary" for="itemModeAmt">₱ Off / pc</label>
+
+                <input type="radio" class="btn-check" name="itemDiscMode" id="itemModePrice" value="price">
+                <label class="btn btn-outline-secondary" for="itemModePrice">Set Promo ₱</label>
+              </div>
+
+              <div class="row g-2 align-items-end">
+                <div class="col-12" id="itemValWrap">
+                  <label for="itemDiscVal" class="form-label small fw-semibold mb-1" id="itemDiscLabel">Seller Discount (%)</label>
+                  <div class="input-group input-group-sm">
+                    <span class="input-group-text" id="itemDiscPrefix">%</span>
+                    <input type="number" class="form-control fw-bold" id="itemDiscVal" value="15" min="0" step="0.5" inputmode="decimal">
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick % Chips -->
+              <div class="d-flex flex-wrap gap-1 mt-2" id="quickDiscChips">
+                <button type="button" class="tt-chip" data-quick-pct="5">5%</button>
+                <button type="button" class="tt-chip" data-quick-pct="10">10%</button>
+                <button type="button" class="tt-chip" data-quick-pct="15">15%</button>
+                <button type="button" class="tt-chip" data-quick-pct="20">20%</button>
+                <button type="button" class="tt-chip" data-quick-pct="25">25%</button>
+                <button type="button" class="tt-chip" data-quick-pct="30">30%</button>
+              </div>
+
+              <!-- Co-Funded Campaign Platform Subsidy (visible in Campaign mode) -->
+              <div class="mt-3 pt-2.5 border-top d-none" id="coFundedWrap">
+                <div class="form-check form-switch mb-2">
+                  <input class="form-check-input" type="checkbox" id="enableCoFund">
+                  <label class="form-check-label small fw-semibold" for="enableCoFund">
+                    Co-Funded Campaign (TikTok Platform Subsidy)
+                  </label>
+                </div>
+                <div class="row g-2 d-none" id="coFundInputs">
+                  <div class="col-6">
+                    <label for="platformSubPct" class="form-label mb-1" style="font-size:0.73rem;">TikTok Subsidy (%)</label>
+                    <div class="input-group input-group-sm">
+                      <input type="number" class="form-control" id="platformSubPct" value="5" min="0" max="80" step="0.5" inputmode="decimal">
+                      <span class="input-group-text">%</span>
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <label for="platformSubFixed" class="form-label mb-1" style="font-size:0.73rem;">Or Extra Subsidy (₱)</label>
+                    <div class="input-group input-group-sm">
+                      <span class="input-group-text">₱</span>
+                      <input type="number" class="form-control" id="platformSubFixed" value="0" min="0" step="1" inputmode="decimal">
+                    </div>
+                  </div>
+                  <div class="col-12">
+                    <div class="text-body-secondary" style="font-size:0.71rem;">
+                      <i class="bi bi-info-circle me-1 text-primary"></i>Platform subsidy lowers Buyer Checkout Price without reducing Seller Settlement or L30D benchmark.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 3: Stackable Promotions (BMSM + Seller Voucher) -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-bold small text-body-emphasis">
+                <i class="bi bi-layers-fill me-1 text-primary"></i>Stackable Order Promos
+              </span>
+              <span class="text-body-secondary" style="font-size:0.7rem;">Stacks in official order</span>
+            </div>
+
+            <!-- 3A. Buy More Save More (BMSM) -->
+            <div class="p-2.5 rounded-3 border mb-2">
+              <div class="form-check form-switch mb-0 d-flex align-items-center justify-content-between">
+                <label class="form-check-label small fw-semibold" for="enableBmsm" style="cursor:pointer;">
+                  <span class="badge bg-body-tertiary text-body-secondary border me-1">2</span>Buy More Save More (BMSM)
+                </label>
+                <input class="form-check-input" type="checkbox" id="enableBmsm" style="cursor:pointer;">
+              </div>
+              <div class="row g-2 mt-2 d-none" id="bmsmInputs">
+                <div class="col-4">
+                  <label for="bmsmMinQty" class="form-label mb-1" style="font-size:0.72rem;">Min Qty</label>
+                  <input type="number" class="form-control form-control-sm" id="bmsmMinQty" value="2" min="2" step="1">
+                </div>
+                <div class="col-4">
+                  <label for="bmsmType" class="form-label mb-1" style="font-size:0.72rem;">Type</label>
+                  <select class="form-select form-select-sm" id="bmsmType">
+                    <option value="pct">% Off</option>
+                    <option value="amt">₱ Off</option>
+                  </select>
+                </div>
+                <div class="col-4">
+                  <label for="bmsmVal" class="form-label mb-1" style="font-size:0.72rem;">Value</label>
+                  <input type="number" class="form-control form-control-sm fw-bold" id="bmsmVal" value="5" min="0" step="0.5">
+                </div>
+              </div>
+            </div>
+
+            <!-- 3B. Seller Voucher / LIVE Coupon -->
+            <div class="p-2.5 rounded-3 border mb-3">
+              <div class="form-check form-switch mb-0 d-flex align-items-center justify-content-between">
+                <label class="form-check-label small fw-semibold" for="enableVoucher" style="cursor:pointer;">
+                  <span class="badge bg-body-tertiary text-body-secondary border me-1">3</span>Seller Voucher / LIVE Coupon
+                </label>
+                <input class="form-check-input" type="checkbox" id="enableVoucher" style="cursor:pointer;">
+              </div>
+              <div class="row g-2 mt-2 d-none" id="voucherInputs">
+                <div class="col-4">
+                  <label for="voucherType" class="form-label mb-1" style="font-size:0.72rem;">Type</label>
+                  <select class="form-select form-select-sm" id="voucherType">
+                    <option value="amt">₱ Off</option>
+                    <option value="pct">% Off</option>
+                  </select>
+                </div>
+                <div class="col-4">
+                  <label for="voucherVal" class="form-label mb-1" style="font-size:0.72rem;">Value</label>
+                  <input type="number" class="form-control form-control-sm fw-bold" id="voucherVal" value="20" min="0" step="1">
+                </div>
+                <div class="col-4">
+                  <label for="voucherMinSpend" class="form-label mb-1" style="font-size:0.72rem;">Min Spend (₱)</label>
+                  <input type="number" class="form-control form-control-sm" id="voucherMinSpend" value="199" min="0" step="1">
+                </div>
+                <div class="col-12 d-none" id="voucherCapWrap">
+                  <label for="voucherCap" class="form-label mb-1" style="font-size:0.72rem;">Max Voucher Cap (₱, 0 = no cap)</label>
+                  <input type="number" class="form-control form-control-sm" id="voucherCap" value="50" min="0" step="1">
+                </div>
+                <div class="col-12">
+                  <div class="text-body-secondary" style="font-size:0.7rem;">
+                    <i class="bi bi-info-circle me-1"></i>Min spend is checked <em>after</em> Item Discount &amp; BMSM. Only 1 Seller Voucher applies per order.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- STEP 4: TikTok Shop PH Seller Fees, Affiliate & Tax -->
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="fw-bold small text-body-emphasis">
+                <i class="bi bi-receipt-cutoff me-1 text-warning-emphasis"></i>TikTok Fees, Affiliate &amp; BIR Tax
+              </span>
+            </div>
+
+            <div class="row g-2 mb-2">
+              <div class="col-12">
+                <label for="ttCategory" class="form-label small fw-semibold mb-1" style="font-size:0.74rem;">TikTok Product Category</label>
+                <select class="form-select form-select-sm" id="ttCategory"></select>
+              </div>
+
+              <div class="col-6">
+                <label for="sellerTier" class="form-label small fw-semibold mb-1" style="font-size:0.73rem;">Seller Type (SFP)</label>
+                <select class="form-select form-select-sm" id="sellerTier">
+                  <option value="marketplace">Marketplace (5.5%)</option>
+                  <option value="mall">TikTok Mall (5.0%)</option>
+                </select>
+              </div>
+
+              <div class="col-6">
+                <label for="affiliatePct" class="form-label small fw-semibold mb-1" style="font-size:0.73rem;">Affiliate Comm (%)</label>
+                <div class="input-group input-group-sm">
+                  <input type="number" class="form-control" id="affiliatePct" value="0" min="0" max="50" step="0.5" inputmode="decimal">
+                  <span class="input-group-text">%</span>
+                </div>
+              </div>
+
+              <div class="col-6">
+                <label for="buyerShipFee" class="form-label small fw-semibold mb-1" style="font-size:0.73rem;" title="Included in TikTok 2.24% Transaction Fee base per official PH Seller Center docs">Buyer Shipping (₱)</label>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">₱</span>
+                  <input type="number" class="form-control" id="buyerShipFee" value="0" min="0" step="1" inputmode="decimal">
+                </div>
+              </div>
+
+              <div class="col-6">
+                <label for="extraCost" class="form-label small fw-semibold mb-1" style="font-size:0.73rem;">Pack / OpEx / Ads (₱)</label>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text">₱</span>
+                  <input type="number" class="form-control" id="extraCost" value="0" min="0" step="1" inputmode="decimal">
+                </div>
+              </div>
+            </div>
+
+            <!-- Toggles -->
+            <div class="p-2.5 rounded-3 border bg-body-tertiary d-flex flex-column gap-1.5 small">
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="optMdp">
+                <label class="form-check-label" for="optMdp">Opt-In: Mega Discount Program (MDP: 4% / 5%)</label>
+              </div>
+              <div class="form-check form-switch mb-0 d-none" id="megaDayWrap">
+                <input class="form-check-input" type="checkbox" id="isMegaDay">
+                <label class="form-check-label text-warning-emphasis fw-semibold" for="isMegaDay">Mega / Spike Campaign Day (5% MDP rate)</label>
+              </div>
+              <div class="form-check form-switch mb-0">
+                <input class="form-check-input" type="checkbox" id="freeComm">
+                <label class="form-check-label" for="freeComm">90-Day New Seller 0% Commission</label>
+              </div>
+              <hr class="my-1">
+              <div class="d-flex flex-wrap gap-3">
+                <div class="form-check mb-0">
+                  <input class="form-check-input" type="radio" name="taxStatus" id="taxNonVat" value="non-vat" checked>
+                  <label class="form-check-label" for="taxNonVat">Non-VAT (3%)</label>
+                </div>
+                <div class="form-check mb-0">
+                  <input class="form-check-input" type="radio" name="taxStatus" id="taxVat" value="vat">
+                  <label class="form-check-label" for="taxVat">VAT (12%)</label>
+                </div>
+              </div>
+              <div class="d-flex flex-wrap gap-3">
+                <div class="form-check mb-0">
+                  <input class="form-check-input" type="checkbox" id="includeWht" checked>
+                  <label class="form-check-label" for="includeWht">BIR 0.5% WHT</label>
+                </div>
+                <div class="form-check mb-0 d-none" id="claimInputVatWrap">
+                  <input class="form-check-input" type="checkbox" id="claimInputVat">
+                  <label class="form-check-label" for="claimInputVat">Credit Fee Input VAT</label>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT WORKSPACE: RESULTS & PRICE CALCULATOR -->
+      <div class="col-lg-7 col-xl-8">
+
+        <!-- 1. VERDICT HERO CARD -->
+        <div class="card shadow-sm border-0 mb-4 verdict-card verdict-profit" id="verdictCard">
+          <div class="card-body p-3 p-md-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3 pb-3 border-bottom">
+              <div class="d-flex align-items-center gap-3">
+                <div class="verdict-icon-box" id="verdictIconBox">
+                  <i class="bi bi-check-circle-fill" id="verdictIcon"></i>
+                </div>
+                <div>
+                  <div class="d-flex flex-wrap align-items-center gap-1.5 mb-1">
+                    <span class="badge fw-bold px-2.5 py-1" id="verdictBadge">PROFITABLE</span>
+                    <span class="badge badge-tiktok" id="activePromoBadge">Product Discount</span>
+                    <span class="badge bg-body text-body-secondary border d-none" id="l30dBadge">L30D OK</span>
+                  </div>
+                  <h2 class="h4 fw-bold mb-0" id="verdictTitle">Yes — This TikTok promo stays profitable!</h2>
+                  <p class="text-body-secondary small mb-0 mt-0.5" id="verdictSubtitle">Healthy net profit after TikTok Shop PH fees, stacking discounts, and BIR tax.</p>
+                </div>
+              </div>
+              <div class="text-md-end">
+                <div class="text-body-secondary small fw-semibold text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">Net Profit (Order)</div>
+                <div class="verdict-profit-number" id="heroNetProfit">₱0.00</div>
+                <div class="small fw-semibold" id="heroMarginBadge">0.0% Net Margin</div>
+              </div>
+            </div>
+
+            <!-- Alerts Bar (80% Discount Guardrail / L30D Warning / Min Spend Not Met) -->
+            <div id="guardrailAlerts" class="d-flex flex-column gap-2 mb-3 d-none"></div>
+
+            <!-- 4 KPI Tiles -->
+            <div class="row g-2.5">
+              <div class="col-6 col-md-3">
+                <div class="cmp-kpi-card h-100">
+                  <div class="text-body-secondary small" style="font-size:0.72rem;">Buyer Checkout Price</div>
+                  <div class="fw-bold fs-5 text-body-emphasis" id="kpiBuyerPays">₱0.00</div>
+                  <div class="small text-body-secondary" style="font-size:0.71rem;" id="kpiTotalOff">Save ₱0.00 (0%)</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="cmp-kpi-card h-100">
+                  <div class="text-body-secondary small" style="font-size:0.72rem;">Seller Settlement Base</div>
+                  <div class="fw-bold fs-5 text-primary" id="kpiSellerBase">₱0.00</div>
+                  <div class="small text-body-secondary" style="font-size:0.71rem;" id="kpiTakeHome">Net Payout: ₱0.00</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="cmp-kpi-card h-100">
+                  <div class="text-body-secondary small" style="font-size:0.72rem;">Break-Even Floor</div>
+                  <div class="fw-bold fs-5 text-warning-emphasis" id="kpiBreakEvenPrice">₱0.00</div>
+                  <div class="small text-body-secondary" style="font-size:0.71rem;" id="kpiMaxSafeDisc">Max Safe Disc: 0%</div>
+                </div>
+              </div>
+              <div class="col-6 col-md-3">
+                <div class="cmp-kpi-card h-100">
+                  <div class="text-body-secondary small" style="font-size:0.72rem;">vs. Regular Day</div>
+                  <div class="fw-bold fs-5" id="kpiProfitDelta">₱0.00</div>
+                  <div class="small text-body-secondary" style="font-size:0.71rem;" id="kpiVolumeNeeded">1.00× orders to match</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. RECOMMENDED LISTING PRICE SOLVER -->
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-body p-3 p-md-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+              <div>
+                <div class="d-flex align-items-center gap-2 mb-1">
+                  <span class="badge bg-primary-subtle text-primary border border-primary-subtle fw-semibold">
+                    <i class="bi bi-bullseye me-1"></i>Target Price Calculator
+                  </span>
+                  <span class="small text-body-secondary" id="solverTargetLabel">For 20% target net margin after active promos</span>
+                </div>
+                <div class="d-flex flex-wrap align-items-baseline gap-3">
+                  <div>
+                    <span class="small text-body-secondary d-block" style="font-size:0.72rem;">Recommended Retail Price / pc</span>
+                    <span class="fs-4 fw-bold text-primary" id="solvedRetailPrice">₱0.00</span>
+                  </div>
+                  <div class="border-start ps-3">
+                    <span class="small text-body-secondary d-block" style="font-size:0.72rem;">Resulting Promo Price / pc</span>
+                    <span class="fs-5 fw-bold text-body-emphasis" id="solvedPromoPrice">₱0.00</span>
+                  </div>
+                </div>
+              </div>
+              <div class="d-flex gap-2">
+                <button type="button" class="btn btn-outline-primary btn-sm px-3" id="applySolvedPriceBtn">
+                  <i class="bi bi-check2-circle me-1"></i>Apply Retail Price
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. OFFICIAL STACKING WATERFALL & FEE BREAKDOWN -->
+        <div class="row g-4 mb-4">
+
+          <!-- Left Card: Official Promotion Stacking Sequence -->
+          <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-header bg-body-tertiary py-2.5 d-flex justify-content-between align-items-center">
+                <span class="fw-bold small"><i class="bi bi-funnel-fill me-1.5" style="color: var(--tiktok-color);"></i>Official TikTok Stacking Waterfall</span>
+                <span class="badge bg-body text-body-secondary border" style="font-size:0.66rem;">Seller Center Order</span>
+              </div>
+              <div class="card-body p-3">
+                <div class="d-flex flex-wrap gap-1.5 mb-3" id="stackFlowPills">
+                  <span class="stack-step-pill active-step" id="pillStep1">1. Item Promo</span>
+                  <span class="stack-step-pill" id="pillStep2">2. BMSM</span>
+                  <span class="stack-step-pill" id="pillStep3">3. Seller Voucher</span>
+                  <span class="stack-step-pill" id="pillStep4">4. Co-Fund Subsidy</span>
+                </div>
+                <div id="stackWaterfallBody"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Card: TikTok Shop PH Fee & Tax Deductions -->
+          <div class="col-md-6">
+            <div class="card shadow-sm border-0 h-100">
+              <div class="card-header bg-body-tertiary py-2.5 d-flex justify-content-between align-items-center">
+                <span class="fw-bold small"><i class="bi bi-receipt me-1.5 text-primary"></i>TikTok Shop PH Fee &amp; Tax Breakdown</span>
+                <span class="badge bg-body text-body-secondary border" style="font-size:0.66rem;" id="feePctBadge">0% of Net</span>
+              </div>
+              <div class="card-body p-3">
+                <div id="feeBreakdownBody"></div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4. DISCOUNT SENSITIVITY TABLE -->
+        <div class="card shadow-sm border-0 mb-4">
+          <div class="card-header bg-body-tertiary py-3 d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+            <div>
+              <span class="fw-bold fs-6"><i class="bi bi-table me-2" style="color: var(--tiktok-color);"></i>Campaign Discount Sensitivity Matrix</span>
+              <div class="small text-body-secondary">Compare profitability at common TikTok campaign discount tiers (with your current BMSM, Voucher &amp; Fee setup). Click any row to apply.</div>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0 small">
+              <thead class="table-light">
+                <tr>
+                  <th>Item Discount</th>
+                  <th>Promo Price / pc</th>
+                  <th>Seller Net Base</th>
+                  <th>Total Fees &amp; Tax</th>
+                  <th>Net Profit</th>
+                  <th>Margin</th>
+                  <th class="text-end">Status</th>
+                </tr>
+              </thead>
+              <tbody id="sensitivityTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 5. OFFICIAL TIKTOK SHOP PH DOCUMENTATION REFERENCE -->
+        <div class="card shadow-sm border-0">
+          <div class="card-header bg-body-tertiary py-2.5 d-flex justify-content-between align-items-center">
+            <span class="fw-bold small"><i class="bi bi-book-half me-1.5 text-primary"></i>Official TikTok Shop PH Seller Center Rules Reference</span>
+            <span class="badge badge-tiktok" style="font-size:0.65rem;">Seller University PH</span>
+          </div>
+          <div class="card-body p-3 small">
+            <div class="row g-3">
+              <div class="col-md-6">
+                <div class="fw-bold mb-1">Promotion Stacking Hierarchy</div>
+                <ul class="mb-0 ps-3 text-body-secondary">
+                  <li><strong>Flash Deal &gt; Product Discount:</strong> Mutually exclusive per SKU; Flash Deal or Campaign Price overrides Product Discount.</li>
+                  <li><strong>Buy More Save More (BMSM):</strong> Stacks on top of the post-item-discount subtotal.</li>
+                  <li><strong>Seller Vouchers / LIVE Coupons:</strong> Stacks on top of Item Discount + BMSM. Multiple Seller Vouchers <em>do not stack</em> (best voucher wins). Min spend is checked after item &amp; BMSM discounts.</li>
+                  <li><strong>Co-Funded / Platform Subsidies:</strong> Lower buyer checkout price without reducing seller settlement revenue and are exempt from the L30D lowest-price benchmark.</li>
+                </ul>
+              </div>
+              <div class="col-md-6">
+                <div class="fw-bold mb-1">TikTok Shop PH Fee Formulas</div>
+                <ul class="mb-0 ps-3 text-body-secondary">
+                  <li><strong>Marketplace Commission:</strong> Category rate × Seller Net Price (after seller discounts).</li>
+                  <li><strong>Transaction Fee:</strong> <code>2.24%</code> (VAT-incl.) × (Seller Net Price + Customer-Paid Shipping Fee).</li>
+                  <li><strong>Shipping Fee Program (SFP):</strong> <code>5.5%</code> Marketplace / <code>5.0%</code> Mall, capped at <strong>₱100 / item</strong>.</li>
+                  <li><strong>Seller Growth Fee:</strong> <code>1.0%–1.5%</code> by category cluster + <strong>₱5.00</strong> flat Order Processing Fee.</li>
+                  <li><strong>Mega Discount Program (MDP):</strong> <code>4%</code> Regular / <code>5%</code> Mega Day, capped at <strong>₱200 / item</strong>.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Toast -->
+  <div class="tt-copy-toast" id="toastEl" role="status" aria-live="polite">
+    <div class="bg-dark text-white px-3 py-2 rounded-pill shadow small d-flex align-items-center gap-2">
+      <i class="bi bi-check-circle-fill text-success"></i>
+      <span id="toastMsg">Done!</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-body-tertiary py-4 border-top mt-auto">
+    <div class="container-fluid px-3 px-md-4 px-xl-5 d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-body-secondary small">
+      <div>
+        <span>© 2026 PH Marketplace Fee &amp; Margin Calculator. Built for Filipino E-commerce Sellers.</span>
+      </div>
+      <div class="d-flex flex-wrap gap-3">
+        <a href="index.html" class="text-decoration-none text-body-secondary">Pricing Simulator</a>
+        <a href="unit-converter.html" class="text-decoration-none text-body-secondary">Unit Converter</a>
+        <a href="tiktok-campaigns.html" class="text-decoration-none text-body-secondary fw-semibold">TikTok Campaigns</a>
+        <a href="comparison.html" class="text-decoration-none text-body-secondary">Comparison</a>
+        <a href="roas-calculator.html" class="text-decoration-none text-body-secondary">ROAS &amp; Ads</a>
+        <a href="expenses.html" class="text-decoration-none text-body-secondary">Expenses &amp; Allotments</a>
+        <a href="opt-in-fees.html" class="text-decoration-none text-body-secondary">Opt-In Fees &amp; RTS</a>
+        <a href="fee-reference.html" class="text-decoration-none text-body-secondary">Fee Reference</a>
+        <a href="tax-guide.html" class="text-decoration-none text-body-secondary">Tax &amp; BIR Guide</a>
+        <a href="bir-invoice-books.html" class="text-decoration-none text-body-secondary">BIR Invoice &amp; Books</a>
+        <a href="digital-books.html" class="text-decoration-none text-body-secondary">Digital CRJ &amp; CDJ</a>
+        <a href="seller-centers.html" class="text-decoration-none text-body-secondary">Seller Portals</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5.3.3 Bundle JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- html2canvas for PNG Export -->
+  <script src="./js/html2canvas.min.js"></script>
+  <!-- Shared Data & Calculator Helpers -->
+  <script src="./js/data.js"></script>
+  <script src="./js/calculator.js"></script>
+
+  <script>
+    (function () {
+      const TT_STORAGE_KEY = 'ph-marketplace-tiktok-campaigns-v1';
+      const $ = id => document.getElementById(id);
+
+      let activePromo = 'discount'; // 'discount' | 'flash' | 'campaign'
+      let lastSolvedRetail = 0;
+
+      const DEFAULTS = {
+        activePromo: 'discount',
+        baseCost: 120,
+        retailPrice: 299,
+        orderQty: 1,
+        targetMargin: 20,
+        l30dPrice: '',
+        itemDiscMode: 'pct',
+        itemDiscVal: 15,
+        enableCoFund: false,
+        platformSubPct: 5,
+        platformSubFixed: 0,
+        enableBmsm: false,
+        bmsmMinQty: 2,
+        bmsmType: 'pct',
+        bmsmVal: 5,
+        enableVoucher: false,
+        voucherType: 'amt',
+        voucherVal: 20,
+        voucherMinSpend: 199,
+        voucherCap: 50,
+        ttCategory: 20, // FMCG - Beauty & Personal Care
+        sellerTier: 'marketplace',
+        affiliatePct: 0,
+        buyerShipFee: 0,
+        extraCost: 0,
+        optMdp: false,
+        isMegaDay: false,
+        freeComm: false,
+        taxStatus: 'non-vat',
+        includeWht: true,
+        claimInputVat: false
+      };
+
+      let toastTimer = null;
+      function showToast(msg) {
+        $('toastMsg').textContent = msg;
+        $('toastEl').classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => $('toastEl').classList.remove('show'), 2000);
+      }
+
+      // Populate TikTok Categories from data.js (D.tt)
+      function populateCategories() {
+        const sel = $('ttCategory');
+        sel.innerHTML = '';
+        (D.tt || []).forEach((c, idx) => {
+          const commPct = (c[1] * 100).toFixed(1);
+          const growthPct = ((c[2] || 0) * 100).toFixed(1);
+          sel.add(new Option(`${c[0]} (${commPct}% comm + ${growthPct}% growth)`, idx));
+        });
+        const defIdx = (D.tt || []).findIndex(c => c[0].includes('Beauty & Personal Care'));
+        sel.value = defIdx >= 0 ? defIdx : 0;
+      }
+
+      function readInputs() {
+        const itemDiscMode = (document.querySelector('input[name="itemDiscMode"]:checked') || {}).value || 'pct';
+        const taxStatus = (document.querySelector('input[name="taxStatus"]:checked') || {}).value || 'non-vat';
+        return {
+          activePromo,
+          baseCost: Math.max(0, parseFloat($('baseCost').value) || 0),
+          retailPrice: Math.max(0, parseFloat($('retailPrice').value) || 0),
+          orderQty: Math.max(1, Math.floor(parseFloat($('orderQty').value) || 1)),
+          targetMargin: Math.max(0, Math.min(85, parseFloat($('targetMargin').value) || 0)),
+          l30dPrice: $('l30dPrice').value === '' ? null : Math.max(0, parseFloat($('l30dPrice').value) || 0),
+          itemDiscMode,
+          itemDiscVal: Math.max(0, parseFloat($('itemDiscVal').value) || 0),
+          enableCoFund: $('enableCoFund').checked,
+          platformSubPct: Math.max(0, parseFloat($('platformSubPct').value) || 0),
+          platformSubFixed: Math.max(0, parseFloat($('platformSubFixed').value) || 0),
+          enableBmsm: $('enableBmsm').checked,
+          bmsmMinQty: Math.max(2, Math.floor(parseFloat($('bmsmMinQty').value) || 2)),
+          bmsmType: $('bmsmType').value,
+          bmsmVal: Math.max(0, parseFloat($('bmsmVal').value) || 0),
+          enableVoucher: $('enableVoucher').checked,
+          voucherType: $('voucherType').value,
+          voucherVal: Math.max(0, parseFloat($('voucherVal').value) || 0),
+          voucherMinSpend: Math.max(0, parseFloat($('voucherMinSpend').value) || 0),
+          voucherCap: Math.max(0, parseFloat($('voucherCap').value) || 0),
+          ttCategory: parseInt($('ttCategory').value, 10) || 0,
+          sellerTier: $('sellerTier').value,
+          affiliatePct: Math.max(0, parseFloat($('affiliatePct').value) || 0),
+          buyerShipFee: Math.max(0, parseFloat($('buyerShipFee').value) || 0),
+          extraCost: Math.max(0, parseFloat($('extraCost').value) || 0),
+          optMdp: $('optMdp').checked,
+          isMegaDay: $('isMegaDay').checked,
+          freeComm: $('freeComm').checked,
+          taxStatus,
+          includeWht: $('includeWht').checked,
+          claimInputVat: $('claimInputVat').checked
+        };
+      }
+
+      // Official TikTok Shop PH evaluation engine
+      function evaluateTikTokOrder(cfg, overrideRetail = null, overrideItemDiscPct = null, noPromos = false) {
+        const retail = overrideRetail !== null ? Math.max(0, overrideRetail) : cfg.retailPrice;
+        const qty = cfg.orderQty;
+        const grossRetail = retail * qty;
+
+        // 1. Item-Level Discount (Product Discount / Flash Deal / Campaign Price)
+        let itemPromoUnit = retail;
+        if (!noPromos) {
+          if (overrideItemDiscPct !== null) {
+            itemPromoUnit = Math.max(0, retail * (1 - overrideItemDiscPct / 100));
+          } else if (cfg.itemDiscMode === 'pct') {
+            itemPromoUnit = Math.max(0, retail * (1 - Math.min(100, cfg.itemDiscVal) / 100));
+          } else if (cfg.itemDiscMode === 'amt') {
+            itemPromoUnit = Math.max(0, retail - cfg.itemDiscVal);
+          } else {
+            itemPromoUnit = Math.max(0, cfg.itemDiscVal);
+          }
+        }
+        const afterItemSubtotal = itemPromoUnit * qty;
+        const itemDiscountAmt = Math.max(0, grossRetail - afterItemSubtotal);
+
+        // 2. Buy More Save More (BMSM) — stacks on post-item-discount subtotal
+        let bmsmApplied = false;
+        let bmsmDiscountAmt = 0;
+        if (!noPromos && cfg.enableBmsm && qty >= cfg.bmsmMinQty) {
+          bmsmApplied = true;
+          if (cfg.bmsmType === 'pct') {
+            bmsmDiscountAmt = afterItemSubtotal * (Math.min(100, cfg.bmsmVal) / 100);
+          } else {
+            bmsmDiscountAmt = Math.min(afterItemSubtotal, cfg.bmsmVal);
+          }
+        }
+        const afterBmsmSubtotal = Math.max(0, afterItemSubtotal - bmsmDiscountAmt);
+
+        // 3. Seller Voucher / LIVE Coupon — min spend evaluated after Item Discount & BMSM
+        let voucherApplied = false;
+        let voucherShortfall = 0;
+        let voucherDiscountAmt = 0;
+        if (!noPromos && cfg.enableVoucher) {
+          if (afterBmsmSubtotal >= cfg.voucherMinSpend) {
+            voucherApplied = true;
+            if (cfg.voucherType === 'pct') {
+              let rawV = afterBmsmSubtotal * (Math.min(100, cfg.voucherVal) / 100);
+              if (cfg.voucherCap > 0) rawV = Math.min(rawV, cfg.voucherCap);
+              voucherDiscountAmt = Math.min(afterBmsmSubtotal, rawV);
+            } else {
+              voucherDiscountAmt = Math.min(afterBmsmSubtotal, cfg.voucherVal);
+            }
+          } else {
+            voucherShortfall = cfg.voucherMinSpend - afterBmsmSubtotal;
+          }
+        }
+
+        // Seller Settlement Base (Price after all seller-funded discounts)
+        const sellerNetBase = Math.max(0, afterBmsmSubtotal - voucherDiscountAmt);
+        const totalSellerDiscount = Math.max(0, grossRetail - sellerNetBase);
+        const sellerDiscountPct = grossRetail > 0 ? (totalSellerDiscount / grossRetail) * 100 : 0;
+
+        // 4. Platform Co-Funded Subsidy (Campaign mode only) — lowers buyer checkout, does NOT reduce sellerNetBase
+        let platformSubsidyAmt = 0;
+        if (!noPromos && cfg.activePromo === 'campaign' && cfg.enableCoFund) {
+          platformSubsidyAmt = (afterItemSubtotal * (cfg.platformSubPct / 100)) + cfg.platformSubFixed;
+          platformSubsidyAmt = Math.min(sellerNetBase, Math.max(0, platformSubsidyAmt));
+        }
+
+        const buyerCheckoutTotal = Math.max(0, sellerNetBase - platformSubsidyAmt);
+        const buyerTotalSaved = Math.max(0, grossRetail - buyerCheckoutTotal);
+        const buyerSavedPct = grossRetail > 0 ? (buyerTotalSaved / grossRetail) * 100 : 0;
+
+        // Official TikTok Shop PH Fee Calculation (based on sellerNetBase)
+        const catRow = (D.tt && D.tt[cfg.ttCategory]) || ['General', 0.068, 0.015];
+        const commRate = cfg.freeComm ? 0 : (catRow[1] || 0.068);
+        const growthRate = catRow[2] || 0.015;
+        const transRate = 0.0224; // 2.24% VAT-inclusive
+        const sfpRate = cfg.sellerTier === 'mall' ? 0.05 : 0.055;
+        const sfpCap = 100 * qty; // ₱100 per item
+        const opf = 5; // ₱5.00 flat per delivered order
+        const mdpRate = cfg.optMdp ? (cfg.isMegaDay ? 0.05 : 0.04) : 0;
+        const mdpCap = 200 * qty; // ₱200 per item
+
+        const commFee = sellerNetBase * commRate;
+        const transFee = (sellerNetBase + cfg.buyerShipFee) * transRate;
+        const growthFee = sellerNetBase * growthRate;
+        const sfpFee = Math.min(sellerNetBase * sfpRate, sfpCap);
+        const mdpFee = cfg.optMdp ? Math.min(sellerNetBase * mdpRate, mdpCap) : 0;
+        const affiliateFee = sellerNetBase * (cfg.affiliatePct / 100);
+
+        const platformFeesTotal = commFee + transFee + growthFee + sfpFee + opf + mdpFee;
+        const totalMarketplaceAndAff = platformFeesTotal + affiliateFee;
+
+        // BIR Taxes (matching calculator.js PH rules)
+        const isVat = cfg.taxStatus === 'vat';
+        const outputVat = isVat ? sellerNetBase * (0.12 / 1.12) : 0;
+        const inputVatCredit = (isVat && cfg.claimInputVat) ? platformFeesTotal * (0.12 / 1.12) : 0;
+        const pctTax = isVat ? 0 : sellerNetBase * 0.03;
+        const wht = cfg.includeWht ? sellerNetBase * 0.005 : 0;
+        const netTaxTotal = outputVat - inputVatCredit + pctTax + wht;
+
+        // Net Payout (Take-Home) & Profit
+        const netRevenueExVat = sellerNetBase - outputVat;
+        const takeHome = sellerNetBase - totalMarketplaceAndAff - netTaxTotal;
+        const totalCogs = (cfg.baseCost * qty) + cfg.extraCost;
+        const profit = takeHome - totalCogs;
+        const marginPct = netRevenueExVat > 0 ? (profit / netRevenueExVat) * 100 : (profit < 0 ? -100 : 0);
+
+        return {
+          catName: catRow[0],
+          retail,
+          qty,
+          grossRetail,
+          itemPromoUnit,
+          afterItemSubtotal,
+          itemDiscountAmt,
+          bmsmApplied,
+          bmsmDiscountAmt,
+          afterBmsmSubtotal,
+          voucherApplied,
+          voucherShortfall,
+          voucherDiscountAmt,
+          sellerNetBase,
+          totalSellerDiscount,
+          sellerDiscountPct,
+          platformSubsidyAmt,
+          buyerCheckoutTotal,
+          buyerTotalSaved,
+          buyerSavedPct,
+          commRate,
+          growthRate,
+          sfpRate,
+          mdpRate,
+          commFee,
+          transFee,
+          growthFee,
+          sfpFee,
+          opf,
+          mdpFee,
+          affiliateFee,
+          platformFeesTotal,
+          totalMarketplaceAndAff,
+          outputVat,
+          inputVatCredit,
+          pctTax,
+          wht,
+          netTaxTotal,
+          totalDeductions: totalMarketplaceAndAff + netTaxTotal,
+          takeHome,
+          totalCogs,
+          profit,
+          marginPct
+        };
+      }
+
+      // Binary search: Minimum Break-Even Item Promo Price / pc
+      function solveBreakEvenUnitPrice(cfg) {
+        let low = 0;
+        let high = Math.max(cfg.retailPrice * 2, cfg.baseCost * 5, 100);
+        const testPrice = unitP => {
+          const temp = { ...cfg, itemDiscMode: 'price', itemDiscVal: unitP };
+          return evaluateTikTokOrder(temp).profit;
+        };
+        while (testPrice(high) < 0 && high < 1e7) high *= 2;
+        for (let i = 0; i < 60; i++) {
+          const mid = (low + high) / 2;
+          if (testPrice(mid) >= 0) high = mid;
+          else low = mid;
+        }
+        return Math.ceil(high * 100) / 100;
+      }
+
+      // Binary search: Recommended Retail Price / pc to hit Target Margin AFTER active promos
+      function solveTargetRetailPrice(cfg) {
+        let low = 0;
+        let high = Math.max(cfg.retailPrice * 2, cfg.baseCost * 6, 100);
+        const target = cfg.targetMargin;
+        const meets = rPrice => {
+          const res = evaluateTikTokOrder(cfg, rPrice);
+          return res.profit >= 0 && res.marginPct >= target;
+        };
+        while (!meets(high) && high < 1e7) high *= 2;
+        if (high >= 1e7) return 0;
+        for (let i = 0; i < 60; i++) {
+          const mid = (low + high) / 2;
+          if (meets(mid)) high = mid;
+          else low = mid;
+        }
+        return Math.ceil(high * 100) / 100;
+      }
+
+      function syncVisibility() {
+        const promoMeta = {
+          discount: { title: 'Product Discount (Seller-Funded)', badge: 'Priority 2', label: 'Product Discount' },
+          flash:    { title: 'Flash Deal / LIVE Flash Deal',     badge: 'Priority 1 (Overrides Disc.)', label: 'Flash Deal' },
+          campaign: { title: 'TikTok Shop Campaign Nomination',  badge: 'Mega / Payday / Co-Funded', label: 'TikTok Campaign' }
+        };
+        const meta = promoMeta[activePromo] || promoMeta.discount;
+        $('promoPanelTitle').textContent = meta.title;
+        $('promoPanelBadge').textContent = meta.badge;
+        $('activePromoBadge').textContent = meta.label;
+
+        document.querySelectorAll('.tt-promo-tab').forEach(tab => {
+          const isAct = tab.dataset.promo === activePromo;
+          tab.classList.toggle('active', isAct);
+          tab.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
+        $('coFundedWrap').classList.toggle('d-none', activePromo !== 'campaign');
+        $('coFundInputs').classList.toggle('d-none', !$('enableCoFund').checked);
+
+        const mode = (document.querySelector('input[name="itemDiscMode"]:checked') || {}).value || 'pct';
+        if (mode === 'pct') {
+          $('itemDiscLabel').textContent = activePromo === 'campaign' ? 'Seller Campaign Discount (%)' : 'Seller Discount (%)';
+          $('itemDiscPrefix').textContent = '%';
+          $('quickDiscChips').classList.remove('d-none');
+        } else if (mode === 'amt') {
+          $('itemDiscLabel').textContent = 'Seller Discount Amount (₱ off / pc)';
+          $('itemDiscPrefix').textContent = '₱';
+          $('quickDiscChips').classList.add('d-none');
+        } else {
+          $('itemDiscLabel').textContent = activePromo === 'flash' ? 'Flash Deal Price (₱ / pc)' : 'Campaign / Promo Price (₱ / pc)';
+          $('itemDiscPrefix').textContent = '₱';
+          $('quickDiscChips').classList.add('d-none');
+        }
+
+        $('bmsmInputs').classList.toggle('d-none', !$('enableBmsm').checked);
+        $('voucherInputs').classList.toggle('d-none', !$('enableVoucher').checked);
+        $('voucherCapWrap').classList.toggle('d-none', $('voucherType').value !== 'pct');
+        $('megaDayWrap').classList.toggle('d-none', !$('optMdp').checked);
+
+        const isVat = (document.querySelector('input[name="taxStatus"]:checked') || {}).value === 'vat';
+        $('claimInputVatWrap').classList.toggle('d-none', !isVat);
+      }
+
+      function render() {
+        syncVisibility();
+        const cfg = readInputs();
+        const res = evaluateTikTokOrder(cfg);
+        const reg = evaluateTikTokOrder(cfg, null, null, true);
+
+        // Regular profit hint
+        $('regularProfitHint').innerHTML = `Reg: <strong class="${reg.profit >= 0 ? 'text-success' : 'text-danger'}">${P(reg.profit)}</strong>`;
+
+        // Verdict card
+        const card = $('verdictCard');
+        card.classList.remove('verdict-profit', 'verdict-thin', 'verdict-loss');
+        if (res.profit < 0) {
+          card.classList.add('verdict-loss');
+          $('verdictIcon').className = 'bi bi-x-octagon-fill text-danger';
+          $('verdictBadge').className = 'badge bg-danger fw-bold px-2.5 py-1';
+          $('verdictBadge').textContent = 'LOSS ALERT';
+          $('verdictTitle').textContent = 'Warning — You lose money on this promo!';
+          $('verdictSubtitle').textContent = 'Raise your promo price, trim stacked vouchers/affiliate %, or use Co-Funded campaign subsidies.';
+        } else if (res.marginPct < 10) {
+          card.classList.add('verdict-thin');
+          $('verdictIcon').className = 'bi bi-exclamation-triangle-fill text-warning';
+          $('verdictBadge').className = 'badge bg-warning text-dark fw-bold px-2.5 py-1';
+          $('verdictBadge').textContent = 'THIN MARGIN';
+          $('verdictTitle').textContent = 'Caution — Profitable, but margin is thin (<10%).';
+          $('verdictSubtitle').textContent = 'Small RTS losses or extra ad spend could wipe out your margin on this order.';
+        } else {
+          card.classList.add('verdict-profit');
+          $('verdictIcon').className = 'bi bi-check-circle-fill text-success';
+          $('verdictBadge').className = 'badge bg-success fw-bold px-2.5 py-1';
+          $('verdictBadge').textContent = 'PROFITABLE';
+          $('verdictTitle').textContent = 'Yes — This TikTok promo stays profitable!';
+          $('verdictSubtitle').textContent = 'Order keeps a healthy net margin after all TikTok Shop PH fees and BIR taxes.';
+        }
+
+        $('heroNetProfit').textContent = P(res.profit);
+        $('heroNetProfit').className = 'verdict-profit-number ' + (res.profit >= 0 ? 'text-success' : 'text-danger');
+        $('heroMarginBadge').textContent = `${res.marginPct.toFixed(1)}% Net Margin (${P(res.profit / cfg.orderQty)} / pc)`;
+        $('heroMarginBadge').className = 'small fw-semibold ' + (res.profit >= 0 ? 'text-success' : 'text-danger');
+
+        // Guardrail alerts (80% discount threshold, L30D check, voucher min spend)
+        const alerts = [];
+        if (res.sellerDiscountPct >= 80) {
+          alerts.push(`<div class="alert alert-danger py-2 px-3 mb-0 small d-flex align-items-center gap-2"><i class="bi bi-shield-exclamation fs-6"></i><span><strong>80% Discount Guardrail:</strong> Total stacked seller discount is <strong>${res.sellerDiscountPct.toFixed(1)}%</strong>. TikTok Shop flags/blocks orders at or above 80% stacked discount.</span></div>`);
+        }
+        const l30dBadge = $('l30dBadge');
+        if (cfg.l30dPrice !== null && cfg.l30dPrice > 0) {
+          l30dBadge.classList.remove('d-none');
+          if (res.itemPromoUnit <= cfg.l30dPrice + 0.005) {
+            l30dBadge.className = 'badge bg-success-subtle text-success-emphasis border border-success-subtle';
+            l30dBadge.textContent = `Meets L30D (≤ ${P(cfg.l30dPrice)})`;
+          } else {
+            l30dBadge.className = 'badge bg-warning-subtle text-warning-emphasis border border-warning-subtle';
+            l30dBadge.textContent = `Above L30D (${P(cfg.l30dPrice)})`;
+            alerts.push(`<div class="alert alert-warning py-2 px-3 mb-0 small d-flex align-items-center gap-2"><i class="bi bi-calendar-range fs-6"></i><span><strong>L30D Lowest Price Check:</strong> Your seller promo price (${P(res.itemPromoUnit)}) is above your 30-day lowest price (${P(cfg.l30dPrice)}). TikTok campaign registration may require ≤ ${P(cfg.l30dPrice)}.</span></div>`);
+          }
+        } else {
+          l30dBadge.classList.add('d-none');
+        }
+        if (cfg.enableVoucher && !res.voucherApplied && res.voucherShortfall > 0) {
+          alerts.push(`<div class="alert alert-info py-2 px-3 mb-0 small d-flex align-items-center gap-2"><i class="bi bi-ticket-perforated fs-6"></i><span><strong>Seller Voucher Not Triggered:</strong> Post-BMSM subtotal (${P(res.afterBmsmSubtotal)}) is ${P(res.voucherShortfall)} below your ${P(cfg.voucherMinSpend)} minimum spend.</span></div>`);
+        }
+        if (cfg.enableBmsm && !res.bmsmApplied) {
+          alerts.push(`<div class="alert alert-info py-2 px-3 mb-0 small d-flex align-items-center gap-2"><i class="bi bi-layers fs-6"></i><span><strong>BMSM Inactive:</strong> Order Qty (${cfg.orderQty}) is below BMSM Min Qty (${cfg.bmsmMinQty}). Increase Order Qty to simulate BMSM stacking.</span></div>`);
+        }
+
+        const alertBox = $('guardrailAlerts');
+        if (alerts.length > 0) {
+          alertBox.innerHTML = alerts.join('');
+          alertBox.classList.remove('d-none');
+        } else {
+          alertBox.innerHTML = '';
+          alertBox.classList.add('d-none');
+        }
+
+        // 4 KPI Tiles
+        $('kpiBuyerPays').textContent = P(res.buyerCheckoutTotal);
+        $('kpiTotalOff').textContent = `Save ${P(res.buyerTotalSaved)} (${res.buyerSavedPct.toFixed(1)}% off)`;
+
+        $('kpiSellerBase').textContent = P(res.sellerNetBase);
+        $('kpiTakeHome').textContent = `Net Payout: ${P(res.takeHome)}`;
+
+        const breakEvenUnit = solveBreakEvenUnitPrice(cfg);
+        const maxSafeDiscPct = cfg.retailPrice > 0 ? Math.max(0, ((cfg.retailPrice - breakEvenUnit) / cfg.retailPrice) * 100) : 0;
+        $('kpiBreakEvenPrice').textContent = P(breakEvenUnit) + ' / pc';
+        $('kpiMaxSafeDisc').textContent = `Max Safe Disc: ${maxSafeDiscPct.toFixed(1)}%`;
+
+        const delta = res.profit - reg.profit;
+        $('kpiProfitDelta').textContent = (delta >= 0 ? '+' : '') + P(delta);
+        $('kpiProfitDelta').className = 'fw-bold fs-5 ' + (delta >= 0 ? 'text-success' : 'text-danger');
+        if (res.profit > 0 && reg.profit > 0) {
+          $('kpiVolumeNeeded').textContent = `${(reg.profit / res.profit).toFixed(2)}× orders to match`;
+        } else if (res.profit <= 0) {
+          $('kpiVolumeNeeded').textContent = 'Unprofitable at any volume';
+        } else {
+          $('kpiVolumeNeeded').textContent = 'Improves regular margin';
+        }
+
+        // Target Listing Price Solver
+        lastSolvedRetail = solveTargetRetailPrice(cfg);
+        $('solverTargetLabel').textContent = `For ${cfg.targetMargin}% target net margin after active promos & fees`;
+        if (lastSolvedRetail > 0) {
+          const solvedRes = evaluateTikTokOrder(cfg, lastSolvedRetail);
+          $('solvedRetailPrice').textContent = P(lastSolvedRetail);
+          $('solvedPromoPrice').textContent = P(solvedRes.itemPromoUnit);
+          $('applySolvedPriceBtn').disabled = false;
+        } else {
+          $('solvedRetailPrice').textContent = 'Not reachable';
+          $('solvedPromoPrice').textContent = '—';
+          $('applySolvedPriceBtn').disabled = true;
+        }
+
+        // Stacking Flow Pills
+        $('pillStep1').classList.toggle('active-step', res.itemDiscountAmt > 0);
+        $('pillStep2').classList.toggle('active-step', res.bmsmApplied && res.bmsmDiscountAmt > 0);
+        $('pillStep3').classList.toggle('active-step', res.voucherApplied && res.voucherDiscountAmt > 0);
+        $('pillStep4').classList.toggle('active-step', res.platformSubsidyAmt > 0);
+
+        // Stacking Waterfall
+        const promoName = activePromo === 'flash' ? 'Flash Deal Discount' : activePromo === 'campaign' ? 'Campaign Price Discount' : 'Product Discount';
+        $('stackWaterfallBody').innerHTML = `
+          <div class="tt-waterfall-row">
+            <span class="text-body-secondary">Retail Subtotal (${cfg.orderQty} × ${P(cfg.retailPrice)})</span>
+            <span class="fw-semibold">${P(res.grossRetail)}</span>
+          </div>
+          <div class="tt-waterfall-row">
+            <span class="text-body-secondary">1. ${promoName} (Seller)</span>
+            <span class="fw-semibold text-danger">-${P(res.itemDiscountAmt)}</span>
+          </div>
+          <div class="tt-waterfall-row">
+            <span class="text-body-secondary">2. Buy More Save More (BMSM)</span>
+            <span class="fw-semibold ${res.bmsmDiscountAmt > 0 ? 'text-danger' : 'text-body-tertiary'}">${res.bmsmDiscountAmt > 0 ? '-' + P(res.bmsmDiscountAmt) : '₱0.00'}</span>
+          </div>
+          <div class="tt-waterfall-row">
+            <span class="text-body-secondary">3. Seller Voucher / LIVE Coupon</span>
+            <span class="fw-semibold ${res.voucherDiscountAmt > 0 ? 'text-danger' : 'text-body-tertiary'}">${res.voucherDiscountAmt > 0 ? '-' + P(res.voucherDiscountAmt) : '₱0.00'}</span>
+          </div>
+          <div class="tt-waterfall-row total-row">
+            <span>Seller Settlement Base (Fee Base)</span>
+            <span class="text-primary">${P(res.sellerNetBase)}</span>
+          </div>
+          <div class="tt-waterfall-row">
+            <span class="text-body-secondary">4. TikTok Co-Funded Subsidy <span class="badge bg-success-subtle text-success-emphasis ms-1" style="font-size:0.65rem;">TikTok Pays</span></span>
+            <span class="fw-semibold text-success">${res.platformSubsidyAmt > 0 ? '-' + P(res.platformSubsidyAmt) : '₱0.00'}</span>
+          </div>
+          <div class="tt-waterfall-row total-row">
+            <span>Final Buyer Checkout Price</span>
+            <span>${P(res.buyerCheckoutTotal)}</span>
+          </div>
+        `;
+
+        // Fee Breakdown
+        const feePctOfNet = res.sellerNetBase > 0 ? (res.totalDeductions / res.sellerNetBase) * 100 : 0;
+        $('feePctBadge').textContent = `${feePctOfNet.toFixed(1)}% of Seller Base`;
+
+        const feeRows = [
+          [`Commission (${cfg.freeComm ? '0% 90D Free' : (res.commRate * 100).toFixed(1) + '%'})`, res.commFee],
+          [`Transaction Fee (2.24%${cfg.buyerShipFee > 0 ? ' incl. ship' : ''})`, res.transFee],
+          [`Shipping Fee Program (${(res.sfpRate * 100).toFixed(1)}%, cap ₱${100 * cfg.orderQty})`, res.sfpFee],
+          [`Seller Growth Fee (${(res.growthRate * 100).toFixed(1)}%)`, res.growthFee],
+          ['Order Processing Fee (flat)', res.opf]
+        ];
+        if (cfg.optMdp) {
+          feeRows.push([`Mega Discount Program (${cfg.isMegaDay ? '5% Mega' : '4% Reg'}, cap ₱${200 * cfg.orderQty})`, res.mdpFee]);
+        }
+        if (cfg.affiliatePct > 0) {
+          feeRows.push([`Affiliate Commission (${cfg.affiliatePct}%)`, res.affiliateFee]);
+        }
+        if (cfg.taxStatus === 'vat') {
+          feeRows.push(['BIR Output VAT (12% incl.)', res.outputVat]);
+          if (res.inputVatCredit > 0) {
+            feeRows.push(['Less: Creditable Fee Input VAT', -res.inputVatCredit]);
+          }
+        } else {
+          feeRows.push(['BIR Percentage Tax (3% Non-VAT)', res.pctTax]);
+        }
+        if (cfg.includeWht) {
+          feeRows.push(['BIR Withholding Tax (0.5%)', res.wht]);
+        }
+
+        $('feeBreakdownBody').innerHTML = feeRows.map(([lbl, val]) => `
+          <div class="tt-waterfall-row">
+            <span class="text-body-secondary">${lbl}</span>
+            <span class="fw-semibold ${val < 0 ? 'text-success' : ''}">${val < 0 ? '+' + P(-val) : '-' + P(val)}</span>
+          </div>
+        `).join('') + `
+          <div class="tt-waterfall-row total-row">
+            <span>Total Deductions (Fees + Tax)</span>
+            <span class="text-danger">-${P(res.totalDeductions)}</span>
+          </div>
+          <div class="tt-waterfall-row">
+            <span class="text-body-secondary">Net Payout (Take-Home)</span>
+            <span class="fw-bold text-primary">${P(res.takeHome)}</span>
+          </div>
+          <div class="tt-waterfall-row">
+            <span class="text-body-secondary">Less: COGS &amp; Extra Costs</span>
+            <span class="fw-semibold">-${P(res.totalCogs)}</span>
+          </div>
+          <div class="tt-waterfall-row total-row">
+            <span>Final Net Profit</span>
+            <span class="${res.profit >= 0 ? 'text-success' : 'text-danger'}">${P(res.profit)}</span>
+          </div>
+        `;
+
+        // Sensitivity Matrix
+        const tiers = [0, 5, 10, 15, 20, 25, 30, 40, 50];
+        const tbody = $('sensitivityTableBody');
+        tbody.innerHTML = tiers.map(pct => {
+          const r = evaluateTikTokOrder(cfg, null, pct, false);
+          const isCurrent = cfg.itemDiscMode === 'pct' && Math.abs(cfg.itemDiscVal - pct) < 0.01;
+          let badge = '<span class="badge bg-success-subtle text-success-emphasis">Healthy</span>';
+          if (r.profit < 0) badge = '<span class="badge bg-danger-subtle text-danger-emphasis">Loss</span>';
+          else if (r.marginPct < 10) badge = '<span class="badge bg-warning-subtle text-warning-emphasis">Thin</span>';
+          return `
+            <tr class="${isCurrent ? 'table-active' : ''}" style="cursor:pointer;" data-apply-pct="${pct}">
+              <td class="fw-bold">${pct === 0 ? '0% (Regular)' : pct + '% Off'}</td>
+              <td>${P(r.itemPromoUnit)}</td>
+              <td>${P(r.sellerNetBase)}</td>
+              <td>-${P(r.totalDeductions)}</td>
+              <td class="fw-bold ${r.profit >= 0 ? 'text-success' : 'text-danger'}">${P(r.profit)}</td>
+              <td class="${r.profit >= 0 ? 'text-success' : 'text-danger'}">${r.marginPct.toFixed(1)}%</td>
+              <td class="text-end">${badge}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.querySelectorAll('tr[data-apply-pct]').forEach(tr => {
+          tr.addEventListener('click', () => {
+            $('itemModePct').checked = true;
+            $('itemDiscVal').value = tr.dataset.applyPct;
+            render();
+            saveState();
+          });
+        });
+
+        saveState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(TT_STORAGE_KEY, JSON.stringify(readInputs()));
+        } catch (e) {}
+      }
+
+      function applyState(s) {
+        const merged = { ...DEFAULTS, ...(s || {}) };
+        activePromo = merged.activePromo || 'discount';
+        $('baseCost').value = merged.baseCost;
+        $('retailPrice').value = merged.retailPrice;
+        $('orderQty').value = merged.orderQty;
+        $('targetMargin').value = merged.targetMargin;
+        $('l30dPrice').value = merged.l30dPrice === null ? '' : merged.l30dPrice;
+
+        const modeRadio = document.querySelector(`input[name="itemDiscMode"][value="${merged.itemDiscMode}"]`);
+        if (modeRadio) modeRadio.checked = true;
+        $('itemDiscVal').value = merged.itemDiscVal;
+
+        $('enableCoFund').checked = Boolean(merged.enableCoFund);
+        $('platformSubPct').value = merged.platformSubPct;
+        $('platformSubFixed').value = merged.platformSubFixed;
+
+        $('enableBmsm').checked = Boolean(merged.enableBmsm);
+        $('bmsmMinQty').value = merged.bmsmMinQty;
+        $('bmsmType').value = merged.bmsmType;
+        $('bmsmVal').value = merged.bmsmVal;
+
+        $('enableVoucher').checked = Boolean(merged.enableVoucher);
+        $('voucherType').value = merged.voucherType;
+        $('voucherVal').value = merged.voucherVal;
+        $('voucherMinSpend').value = merged.voucherMinSpend;
+        $('voucherCap').value = merged.voucherCap;
+
+        if ($('ttCategory').options[merged.ttCategory]) {
+          $('ttCategory').value = merged.ttCategory;
+        }
+        $('sellerTier').value = merged.sellerTier;
+        $('affiliatePct').value = merged.affiliatePct;
+        $('buyerShipFee').value = merged.buyerShipFee;
+        $('extraCost').value = merged.extraCost;
+
+        $('optMdp').checked = Boolean(merged.optMdp);
+        $('isMegaDay').checked = Boolean(merged.isMegaDay);
+        $('freeComm').checked = Boolean(merged.freeComm);
+
+        const taxRadio = document.querySelector(`input[name="taxStatus"][value="${merged.taxStatus}"]`);
+        if (taxRadio) taxRadio.checked = true;
+        $('includeWht').checked = Boolean(merged.includeWht);
+        $('claimInputVat').checked = Boolean(merged.claimInputVat);
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(TT_STORAGE_KEY);
+          if (raw) {
+            applyState(JSON.parse(raw));
+            return;
+          }
+        } catch (e) {}
+        applyState(DEFAULTS);
+      }
+
+      function syncFromSimulator() {
+        const saved = typeof getStoredConfig === 'function' ? getStoredConfig() : {};
+        const profile = typeof getStoredProfile === 'function' ? getStoredProfile() : {};
+        if (saved.cost) $('baseCost').value = saved.cost;
+        if (saved.srp && parseFloat(saved.srp) > 0) $('retailPrice').value = saved.srp;
+        if (saved.mg) $('targetMargin').value = saved.mg;
+        if (saved.ct !== undefined && $('ttCategory').options[saved.ct]) $('ttCategory').value = saved.ct;
+        if (saved.ott !== undefined) $('optMdp').checked = Boolean(saved.ott);
+        if (saved.camp !== undefined) $('isMegaDay').checked = Boolean(saved.camp);
+        if (saved.ttFreeComm !== undefined) $('freeComm').checked = Boolean(saved.ttFreeComm);
+        if (saved.vat) $('taxVat').checked = true;
+        else $('taxNonVat').checked = true;
+        if (saved.wht !== undefined) $('includeWht').checked = Boolean(saved.wht);
+        if (saved.claim !== undefined) $('claimInputVat').checked = Boolean(saved.claim);
+
+        const ttAllot = (profile.platforms && profile.platforms.tt) || {};
+        const extra = (parseFloat(profile.packagingCost) || 0) + (parseFloat(ttAllot.opex) || 0) + (parseFloat(ttAllot.adCost) || 0);
+        if (extra > 0) $('extraCost').value = extra;
+
+        render();
+        showToast('Synced TikTok settings from Pricing Simulator!');
+      }
+
+      // Wire events
+      $('promoTypeTabs').addEventListener('click', e => {
+        const tab = e.target.closest('.tt-promo-tab');
+        if (!tab) return;
+        activePromo = tab.dataset.promo;
+        render();
+      });
+
+      $('quickDiscChips').addEventListener('click', e => {
+        const chip = e.target.closest('.tt-chip');
+        if (!chip) return;
+        $('itemModePct').checked = true;
+        $('itemDiscVal').value = chip.dataset.quickPct;
+        render();
+      });
+
+      $('applySolvedPriceBtn').addEventListener('click', () => {
+        if (lastSolvedRetail > 0) {
+          $('retailPrice').value = lastSolvedRetail.toFixed(2);
+          render();
+          showToast(`Applied Retail Price: ${P(lastSolvedRetail)}`);
+        }
+      });
+
+      $('syncFromSimulatorBtn').addEventListener('click', syncFromSimulator);
+
+      $('resetBtn').addEventListener('click', () => {
+        localStorage.removeItem(TT_STORAGE_KEY);
+        applyState(DEFAULTS);
+        render();
+        showToast('Reset to default TikTok scenario');
+      });
+
+      $('snapshotBtn').addEventListener('click', () => {
+        if (typeof html2canvas !== 'function') {
+          showToast('Snapshot library unavailable');
+          return;
+        }
+        const btn = $('snapshotBtn');
+        btn.disabled = true;
+        html2canvas($('captureArea'), { scale: 2, backgroundColor: getComputedStyle(document.body).backgroundColor })
+          .then(canvas => {
+            const link = document.createElement('a');
+            link.download = `tiktok-campaign-calc-${new Date().toISOString().slice(0, 10)}.png`;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            showToast('Saved PNG snapshot!');
+          })
+          .catch(() => showToast('Could not capture PNG'))
+          .finally(() => { btn.disabled = false; });
+      });
+
+      document.querySelectorAll('input, select').forEach(el => {
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      // Init
+      if (typeof initTheme === 'function') initTheme();
+      populateCategories();
+      loadState();
+      render();
+    })();
+  </script>
+</body>
+</html>
