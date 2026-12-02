@@ -39,6 +39,7 @@
               <ul class="dropdown-menu">
                 <li><a class="dropdown-item" href="index.html"><i class="bi bi-calculator-fill"></i>Pricing Simulator (Single)</a></li>
                 <li><a class="dropdown-item" href="bulk-pricing.html"><i class="bi bi-table"></i>Bulk Multi-Line Pricing</a></li>
+                <li><a class="dropdown-item" href="unit-converter.html"><i class="bi bi-rulers"></i>Unit &amp; Pack Converter</a></li>
               </ul>
             </li>
             <li class="nav-item dropdown">
@@ -217,22 +218,49 @@
                 <span class="badge badge-shopee" style="font-size:0.65rem;" id="campPanelBadge">Double-Double / Payday</span>
               </div>
 
+              <!-- Shopee Reference / Suggested Price (Primary Campaign Input) -->
+              <div class="p-2.5 rounded-3 border bg-body mb-2.5" style="border-color: rgba(238, 77, 45, 0.35) !important;">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <label for="refSuggestedPrice" class="form-label small fw-bold mb-0" style="color: var(--shopee-color);">
+                    <i class="bi bi-bullseye me-1"></i>Reference / Suggested Price (₱/pc)
+                  </label>
+                  <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle" style="font-size:0.62rem;">Shopee Suggested</span>
+                </div>
+                <div class="input-group input-group-sm">
+                  <span class="input-group-text fw-bold" style="background-color: rgba(238,77,45,0.12); color: var(--shopee-color);">₱</span>
+                  <input type="number" class="form-control fw-bold" id="refSuggestedPrice" value="185" min="0" step="0.01" placeholder="Enter Shopee suggested price">
+                  <span class="input-group-text">/ pc</span>
+                </div>
+                <div class="d-flex justify-content-between align-items-center mt-1.5 gap-1 flex-wrap" style="font-size:0.72rem;">
+                  <span class="text-body-secondary" id="refDiscSummary">-15.9% off Selling Price</span>
+                  <span class="fw-bold" id="refProfitSummary">Actual Profit: ₱0.00/order</span>
+                </div>
+                <div class="mt-1 d-none" id="refCompareNote" style="font-size:0.71rem;"></div>
+              </div>
+
               <!-- Price Nomination Mode -->
               <div class="mb-2.5">
-                <label class="form-label small fw-semibold mb-1">Nomination Discount Method</label>
+                <label class="form-label small fw-semibold mb-1">Compute Profit / Loss Using</label>
                 <div class="btn-group w-100" role="group">
-                  <input type="radio" class="btn-check" name="campDiscMode" id="campModePct" value="pct" checked>
-                  <label class="btn btn-outline-secondary btn-sm" for="campModePct">% Off</label>
+                  <input type="radio" class="btn-check" name="campDiscMode" id="campModeRef" value="ref" checked>
+                  <label class="btn btn-outline-secondary btn-sm px-1" for="campModeRef">Ref. Price</label>
+
+                  <input type="radio" class="btn-check" name="campDiscMode" id="campModePct" value="pct">
+                  <label class="btn btn-outline-secondary btn-sm px-1" for="campModePct">% Off</label>
 
                   <input type="radio" class="btn-check" name="campDiscMode" id="campModeAmt" value="amt">
-                  <label class="btn btn-outline-secondary btn-sm" for="campModeAmt">₱ Off</label>
+                  <label class="btn btn-outline-secondary btn-sm px-1" for="campModeAmt">₱ Off</label>
 
                   <input type="radio" class="btn-check" name="campDiscMode" id="campModePrice" value="price">
-                  <label class="btn btn-outline-secondary btn-sm" for="campModePrice">Nominated ₱</label>
+                  <label class="btn btn-outline-secondary btn-sm px-1" for="campModePrice">Custom ₱</label>
                 </div>
               </div>
 
-              <div id="campPctGroup">
+              <div id="campRefGroup" class="small text-body-secondary px-1 mb-1" style="font-size:0.74rem;">
+                <i class="bi bi-info-circle me-1 text-primary"></i>Using Shopee's <strong>Reference / Suggested Price</strong> above as your nominated campaign price.
+              </div>
+
+              <div id="campPctGroup" class="d-none">
                 <label for="campDiscPct" class="form-label small fw-semibold mb-1">Campaign Discount (%)</label>
                 <div class="input-group input-group-sm">
                   <input type="number" class="form-control fw-bold" id="campDiscPct" value="15" min="0" max="95" step="0.5">
@@ -258,10 +286,10 @@
               </div>
 
               <div id="campPriceGroup" class="d-none">
-                <label for="campNomPrice" class="form-label small fw-semibold mb-1">Nominated Campaign Price (₱)</label>
+                <label for="campNomPrice" class="form-label small fw-semibold mb-1">Custom Nominated Price (₱)</label>
                 <div class="input-group input-group-sm">
                   <span class="input-group-text">₱</span>
-                  <input type="number" class="form-control fw-bold" id="campNomPrice" value="185" min="0" step="1">
+                  <input type="number" class="form-control fw-bold" id="campNomPrice" value="185" min="0" step="0.01">
                 </div>
               </div>
 
@@ -458,7 +486,7 @@
                 </div>
               </div>
               <div class="text-md-end">
-                <div class="text-body-secondary small fw-semibold text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;">Net Profit / Order</div>
+                <div class="text-body-secondary small fw-semibold text-uppercase" style="font-size:0.7rem; letter-spacing:0.05em;" id="heroProfitLabel">Actual Net Profit / Loss</div>
                 <div class="verdict-profit-number" id="heroNetProfit">₱0.00</div>
                 <div class="small fw-semibold" id="heroMarginBadge">0.00% Net Margin</div>
               </div>
@@ -468,7 +496,7 @@
             <div class="row g-2.5">
               <div class="col-6 col-md-3">
                 <div class="cmp-kpi-card h-100">
-                  <div class="text-body-secondary small" style="font-size:0.73rem;">Nominated Price / pc</div>
+                  <div class="text-body-secondary small" style="font-size:0.73rem;" id="kpiNomLabel">Nominated Price / pc</div>
                   <div class="fw-bold fs-5" style="color: var(--shopee-color);" id="kpiNomPrice">₱0.00</div>
                   <div class="small text-body-secondary" style="font-size:0.72rem;" id="kpiBuyerSees">Buyer sees: ₱0.00</div>
                 </div>
@@ -756,17 +784,23 @@
         };
       }
 
-      // Binary search for exact break-even seller revenue basis per order on Campaign Day
-      function findCampaignBreakEvenOrderPrice(totalCogs, itemCount, settings) {
+      // Binary search for exact break-even nominated unit price on Campaign Day (accounting for stacked seller voucher)
+      function findMinSafeNominatedUnitPrice(totalCogs, qtyPerOrder, settings) {
         if (totalCogs <= 0) return 0;
+        const qty = Math.max(1, Number(qtyPerOrder) || 1);
+        const evalAtUnit = unitPrice => {
+          const sub = unitPrice * qty;
+          const afterV = applyVoucher(sub).afterVoucher;
+          return evaluateCampaignOrder(afterV, totalCogs, qty, settings, true);
+        };
         let low = 0;
-        let high = Math.max(10, totalCogs * 2.5 + 20);
-        while (evaluateCampaignOrder(high, totalCogs, itemCount, settings, true).netProfit < 0 && high < 1e9) {
+        let high = Math.max(10, (totalCogs / qty) * 2.5 + 50);
+        while (evalAtUnit(high).netProfit < 0 && high < 1e9) {
           high *= 2;
         }
         for (let i = 0; i < 65; i++) {
           const mid = (low + high) / 2;
-          if (evaluateCampaignOrder(mid, totalCogs, itemCount, settings, true).netProfit >= 0) high = mid;
+          if (evalAtUnit(mid).netProfit >= 0) high = mid;
           else low = mid;
         }
         return Math.ceil(high * 100) / 100;
@@ -795,6 +829,9 @@
       function readScenario() {
         const baseCost = Math.max(0, Number($('baseCost').value) || 0);
         const sellingPrice = Math.max(0, Number($('sellingPrice').value) || 0);
+        const refRaw = $('refSuggestedPrice').value;
+        const hasRefPrice = refRaw !== '' && !Number.isNaN(Number(refRaw)) && Number(refRaw) >= 0;
+        const refSuggestedPrice = hasRefPrice ? Math.max(0, Number(refRaw) || 0) : 0;
         const qtyPerOrder = Math.max(1, Math.floor(Number($('campQtyPerOrder').value) || 1));
         const campStock = Math.max(1, Math.floor(Number($('campStock').value) || 1));
         const shopeeSubsidyPerUnit = Math.max(0, Number($('shopeeSubsidy').value) || 0);
@@ -814,7 +851,9 @@
 
         const mode = document.querySelector('input[name="campDiscMode"]:checked').value;
         let nominatedUnitPrice = sellingPrice;
-        if (mode === 'pct') {
+        if (mode === 'ref') {
+          nominatedUnitPrice = refSuggestedPrice;
+        } else if (mode === 'pct') {
           const pct = Math.max(0, Math.min(100, Number($('campDiscPct').value) || 0));
           nominatedUnitPrice = sellingPrice * (1 - pct / 100);
         } else if (mode === 'amt') {
@@ -835,10 +874,17 @@
         const regEval = evaluateCampaignOrder(regOrderGross, totalCogsPerOrder, qtyPerOrder, settings, false);
         const campEval = evaluateCampaignOrder(sellerRevenueBasis, totalCogsPerOrder, qtyPerOrder, settings, true);
 
-        const breakEvenOrderPrice = findCampaignBreakEvenOrderPrice(totalCogsPerOrder, qtyPerOrder, settings);
-        const minSafeUnitPrice = breakEvenOrderPrice / qtyPerOrder;
+        // Dedicated evaluation at Shopee's Reference / Suggested Price
+        const refOrderSubtotal = refSuggestedPrice * qtyPerOrder;
+        const refVoucher = applyVoucher(refOrderSubtotal);
+        const refEval = evaluateCampaignOrder(refVoucher.afterVoucher, totalCogsPerOrder, qtyPerOrder, settings, true);
+        const refDiscPct = sellingPrice > 0 ? ((sellingPrice - refSuggestedPrice) / sellingPrice) * 100 : 0;
+
+        const minSafeUnitPrice = findMinSafeNominatedUnitPrice(totalCogsPerOrder, qtyPerOrder, settings);
+        const breakEvenOrderPrice = minSafeUnitPrice * qtyPerOrder;
         const maxSafeDiscPct = sellingPrice > 0 ? Math.max(0, (1 - minSafeUnitPrice / sellingPrice) * 100) : 0;
 
+        const priceAdjustment = nomOrderSubtotal - regOrderGross; // negative = discount, positive = markup
         const sellerDiscAmt = Math.max(0, regOrderGross - nomOrderSubtotal);
         const totalBuyerOffPct = regOrderGross > 0 ? ((regOrderGross - buyerFinalOrderPrice) / regOrderGross) * 100 : 0;
 
@@ -856,8 +902,13 @@
         };
 
         return {
+          mode,
           baseCost,
           sellingPrice,
+          hasRefPrice,
+          refSuggestedPrice,
+          refDiscPct,
+          refEval,
           qtyPerOrder,
           campStock,
           estOrders,
@@ -869,6 +920,7 @@
           voucher,
           sellerRevenueBasis,
           buyerFinalOrderPrice,
+          priceAdjustment,
           sellerDiscAmt,
           totalBuyerOffPct,
           totalCogsPerOrder,
@@ -888,7 +940,12 @@
       function renderBreakdownRow(label, regVal, cVal, opts = {}) {
         const { isNeg = false, isBold = false, isHighlight = false, isPct = false, invertDeltaColor = false } = opts;
         const delta = cVal - regVal;
-        const fmt = v => isPct ? pe(v) : (isNeg && v > 0 ? `-${P(v)}` : P(v));
+        const fmt = v => {
+          if (isPct) return pe(v);
+          if (isNeg && v > 0) return `-${P(v)}`;
+          if (v < 0) return `-${P(Math.abs(v))}`;
+          return P(v);
+        };
         const fmtDelta = d => {
           if (Math.abs(d) < 0.0001) return '<span class="text-body-secondary">—</span>';
           const sign = d > 0 ? '+' : '-';
@@ -922,6 +979,63 @@
           hint.textContent = `-${P(Math.abs(r.netProfit))}`;
         }
 
+        // Shopee Reference / Suggested Price Live Summary Bar
+        const refDiscEl = $('refDiscSummary');
+        const refProfitEl = $('refProfitSummary');
+        const refNoteEl = $('refCompareNote');
+
+        if (!s.hasRefPrice) {
+          refDiscEl.textContent = 'Enter Shopee suggested price';
+          refProfitEl.className = 'fw-semibold text-body-secondary';
+          refProfitEl.textContent = '—';
+          refNoteEl.classList.add('d-none');
+        } else {
+          if (s.sellingPrice > 0) {
+            const diffPct = s.refDiscPct;
+            refDiscEl.textContent = diffPct >= 0
+              ? `-${diffPct.toFixed(1)}% off SRP (${P(Math.max(0, s.sellingPrice - s.refSuggestedPrice))} off)`
+              : `+${Math.abs(diffPct).toFixed(1)}% above SRP`;
+          } else {
+            refDiscEl.textContent = `Ref: ${P(s.refSuggestedPrice)}/pc`;
+          }
+
+          if (s.refEval.netProfit < -0.005) {
+            refProfitEl.className = 'fw-bold text-danger';
+            refProfitEl.textContent = `Actual Loss: -${P(Math.abs(s.refEval.netProfit))}/order`;
+          } else if (s.refEval.netProfit <= 0.005) {
+            refProfitEl.className = 'fw-bold text-warning-emphasis';
+            refProfitEl.textContent = `Break-Even: ₱0.00/order`;
+          } else {
+            refProfitEl.className = 'fw-bold text-success';
+            refProfitEl.textContent = `Actual Profit: +${P(s.refEval.netProfit)}/order (${pe(s.refEval.netMargin)})`;
+          }
+
+          if (s.mode !== 'ref') {
+            refNoteEl.classList.remove('d-none');
+            const diffFromRef = s.nominatedUnitPrice - s.refSuggestedPrice;
+            if (diffFromRef > 0.005) {
+              refNoteEl.className = 'mt-1 text-warning-emphasis';
+              refNoteEl.innerHTML = `<i class="bi bi-exclamation-circle me-1"></i>Your nominated price is <strong>+${P(diffFromRef)}/pc above</strong> Shopee Ref. Price (counter-offer). <button type="button" class="btn btn-link btn-sm p-0 align-baseline fw-semibold" id="applyRefBtn" style="font-size:0.71rem;">Use Ref. Price</button>`;
+            } else if (diffFromRef < -0.005) {
+              refNoteEl.className = 'mt-1 text-success';
+              refNoteEl.innerHTML = `<i class="bi bi-check-circle me-1"></i>Meets Shopee Ref. Price (${P(Math.abs(diffFromRef))}/pc below ref). <button type="button" class="btn btn-link btn-sm p-0 align-baseline fw-semibold" id="applyRefBtn" style="font-size:0.71rem;">Match Ref.</button>`;
+            } else {
+              refNoteEl.className = 'mt-1 text-success';
+              refNoteEl.innerHTML = `<i class="bi bi-check-circle me-1"></i>Matches Shopee Ref. Price exactly.`;
+            }
+            const applyBtn = $('applyRefBtn');
+            if (applyBtn) {
+              applyBtn.addEventListener('click', () => {
+                $('campModeRef').checked = true;
+                updateOptionVisibility();
+                render();
+              });
+            }
+          } else {
+            refNoteEl.classList.add('d-none');
+          }
+        }
+
         // Verdict Card
         const card = $('verdictCard');
         const badge = $('verdictBadge');
@@ -930,16 +1044,19 @@
         const subtitle = $('verdictSubtitle');
         const heroProfit = $('heroNetProfit');
         const heroMargin = $('heroMarginBadge');
+        const heroLabel = $('heroProfitLabel');
 
         card.classList.remove('verdict-profit', 'verdict-thin', 'verdict-loss');
+        const priceContext = s.mode === 'ref' ? `Shopee's Reference Price (${P(s.nominatedUnitPrice)}/pc)` : `this nominated price (${P(s.nominatedUnitPrice)}/pc)`;
 
         if (c.netProfit < -0.005) {
           card.classList.add('verdict-loss');
           badge.className = 'badge bg-danger text-white fw-bold px-2.5 py-1';
           badge.textContent = 'UNPROFITABLE — DO NOT NOMINATE';
           icon.className = 'bi bi-x-octagon-fill';
-          title.textContent = `No — You lose ${P(Math.abs(c.netProfit))} per campaign order!`;
-          subtitle.textContent = `Total loss across ${s.campStock} pcs would be -${P(Math.abs(s.projNetProfit))}. Minimum safe nominated price is ${P(s.minSafeUnitPrice)}/pc.`;
+          title.textContent = `Actual Loss — ${priceContext} loses -${P(Math.abs(c.netProfit))}/order!`;
+          subtitle.textContent = `Total loss across ${s.campStock.toLocaleString()} pcs would be -${P(Math.abs(s.projNetProfit))}. Minimum safe nominated price is ${P(s.minSafeUnitPrice)}/pc.`;
+          heroLabel.textContent = 'Actual Net Loss / Order';
           heroProfit.className = 'verdict-profit-number text-danger';
           heroProfit.textContent = `-${P(Math.abs(c.netProfit))}`;
           heroMargin.className = 'small fw-semibold text-danger';
@@ -950,9 +1067,10 @@
           badge.textContent = c.netProfit <= 0.005 ? 'BREAK-EVEN CAMPAIGN' : 'THIN MARGIN (CAUTION)';
           icon.className = 'bi bi-exclamation-triangle-fill';
           title.textContent = c.netProfit <= 0.005
-            ? 'Break-Even — ₱0.00 profit per order'
-            : `Thin Campaign Margin — Only ${P(c.netProfit)} per order`;
+            ? `Break-Even — ₱0.00 actual profit at ${priceContext}`
+            : `Thin Margin — ${P(c.netProfit)}/order profit at ${priceContext}`;
           subtitle.textContent = 'Very small cushion for Spike Day ads, stacked vouchers, or RTS. Only nominate if targeting ranking/traffic.';
+          heroLabel.textContent = 'Actual Net Profit / Order';
           heroProfit.className = 'verdict-profit-number text-warning-emphasis';
           heroProfit.textContent = P(c.netProfit);
           heroMargin.className = 'small fw-semibold text-warning-emphasis';
@@ -962,10 +1080,11 @@
           badge.className = 'badge bg-success text-white fw-bold px-2.5 py-1';
           badge.textContent = c.netMargin >= 0.20 ? 'HIGHLY PROFITABLE CAMPAIGN' : 'PROFITABLE CAMPAIGN';
           icon.className = 'bi bi-check-circle-fill';
-          title.textContent = `Yes — Safe to nominate (${P(c.netProfit)}/order profit)!`;
+          title.textContent = `Profitable — ${priceContext} earns +${P(c.netProfit)}/order!`;
           subtitle.textContent = `Projected ${P(s.projNetProfit)} total net profit across ${s.campStock.toLocaleString()} pcs (${pe(c.netMargin)} net margin).`;
+          heroLabel.textContent = 'Actual Net Profit / Order';
           heroProfit.className = 'verdict-profit-number text-success';
-          heroProfit.textContent = P(c.netProfit);
+          heroProfit.textContent = `+${P(c.netProfit)}`;
           heroMargin.className = 'small fw-semibold text-success';
           heroMargin.textContent = `${pe(c.netMargin)} Net Margin`;
         }
@@ -973,6 +1092,7 @@
         $('activeCampBadge').textContent = s.campName + (s.settings.mdv && s.settings.camp ? ' • 5% Spike MDV' : '');
 
         // 4 KPI Tiles
+        $('kpiNomLabel').textContent = s.mode === 'ref' ? 'Shopee Ref. Price / pc' : 'Nominated Price / pc';
         $('kpiNomPrice').textContent = P(s.nominatedUnitPrice);
         $('kpiBuyerSees').textContent = `Buyer sees: ${P(s.buyerFinalOrderPrice / s.qtyPerOrder)}/pc`;
 
@@ -983,7 +1103,7 @@
         $('kpiMaxSafeDisc').textContent = `Max ${s.maxSafeDiscPct.toFixed(1)}% off`;
 
         const pDelta = c.netProfit - r.netProfit;
-        if (c.netProfit <= 0) {
+        if (c.netProfit <= 0.005) {
           $('kpiVolumeLift').textContent = 'N/A';
           $('kpiVolumeLift').className = 'fw-bold fs-5 text-danger';
         } else if (r.netProfit > 0) {
@@ -997,11 +1117,12 @@
         $('kpiProfitDelta').textContent = pDelta < 0 ? `Δ -${P(Math.abs(pDelta))} / order` : `Δ +${P(pDelta)} / order`;
 
         // Preview Card
-        $('previewCampTag').textContent = `-${s.totalBuyerOffPct.toFixed(1)}% OFF`;
-        $('previewCampName').textContent = s.campName + (s.voucher.voucherAmt > 0 ? ` + ${s.voucher.desc}` : '');
+        const offLabel = s.totalBuyerOffPct >= 0 ? `-${s.totalBuyerOffPct.toFixed(1)}%` : `+${Math.abs(s.totalBuyerOffPct).toFixed(1)}%`;
+        $('previewCampTag').textContent = s.totalBuyerOffPct >= 0 ? `${offLabel} OFF` : `${offLabel} vs SRP`;
+        $('previewCampName').textContent = s.campName + (s.mode === 'ref' ? ' (Ref. Price)' : '') + (s.voucher.voucherAmt > 0 ? ` + ${s.voucher.desc}` : '');
         $('previewOrigPrice').textContent = P(s.regOrderGross);
         $('previewBuyerPrice').textContent = P(s.buyerFinalOrderPrice);
-        $('previewTotalOffBadge').textContent = `-${s.totalBuyerOffPct.toFixed(1)}%`;
+        $('previewTotalOffBadge').textContent = offLabel;
         $('previewSubLine').textContent = s.shopeeSubsidyPerUnit > 0
           ? `Includes ${P(s.shopeeSubsidyPerUnit * s.qtyPerOrder)} Shopee subsidy • Seller fee basis: ${P(s.sellerRevenueBasis)}`
           : `${s.qtyPerOrder} pc${s.qtyPerOrder > 1 ? 's' : ''}/order • Seller fee basis: ${P(s.sellerRevenueBasis)}`;
@@ -1021,6 +1142,14 @@
           $('legFees').textContent = ((c.totalDeductions / c.price) * 100).toFixed(1) + '%';
           $('legProfit').textContent = ((c.netProfit / c.price) * 100).toFixed(1) + '%';
           $('legProfitDot').style.background = c.netProfit >= 0 ? 'var(--profit-color)' : '#dc3545';
+        } else {
+          $('barCogs').style.width = '0%';
+          $('barFees').style.width = '0%';
+          $('barProfit').style.width = '0%';
+          $('legCogs').textContent = '0.0%';
+          $('legFees').textContent = '0.0%';
+          $('legProfit').textContent = '0.0%';
+          $('legProfitDot').style.background = '#dc3545';
         }
 
         // Stock Projection Card
@@ -1032,21 +1161,23 @@
         $('projNetProfit').className = s.projNetProfit >= 0 ? 'text-success fs-6' : 'text-danger fs-6';
         $('projRoi').textContent = pe(c.roi);
 
-        if (c.netProfit < 0) {
-          $('campAdviceText').innerHTML = `<strong>Skip or counter-nominate:</strong> Raise nominated price to at least <strong>${P(s.minSafeUnitPrice)}/pc</strong> (max ${s.maxSafeDiscPct.toFixed(1)}% off) to avoid losing capital.`;
+        if (c.netProfit < -0.005) {
+          const gapToSafe = Math.max(0, s.minSafeUnitPrice - s.nominatedUnitPrice);
+          $('campAdviceText').innerHTML = `<strong>Skip or counter-nominate:</strong> Raise nominated price by at least <strong>+${P(gapToSafe)}/pc</strong> to <strong>${P(s.minSafeUnitPrice)}/pc</strong> (max ${s.maxSafeDiscPct.toFixed(1)}% off) to avoid losing capital.`;
         } else if (s.voucher.voucherAmt > 0 && c.netMargin < 0.10) {
           $('campAdviceText').innerHTML = `<strong>Pause Shop Vouchers during campaign:</strong> Stacking a Shop Voucher on top of your campaign price pushes your margin down to ${pe(c.netMargin)}.`;
-        } else if (s.settings.mdv && s.settings.camp) {
+        } else if (s.settings.mdv && s.settings.camp && c.netProfit > 0.005) {
           $('campAdviceText').innerHTML = `<strong>Spike Day ready:</strong> Even with 5% Spike Day MDV, you keep ${P(c.netProfit)}/order and need ${(r.netProfit > 0 ? (r.netProfit / c.netProfit).toFixed(2) : '1.00')}× regular volume to match total profit.`;
         } else {
-          $('campAdviceText').innerHTML = `<strong>Healthy nomination:</strong> You still have <strong>${P(s.nominatedUnitPrice - s.minSafeUnitPrice)}/pc</strong> buffer above break-even.`;
+          $('campAdviceText').innerHTML = `<strong>Healthy nomination:</strong> You still have <strong>${P(Math.max(0, s.nominatedUnitPrice - s.minSafeUnitPrice))}/pc</strong> buffer above break-even.`;
         }
 
         // Breakdown Table
         $('breakdownMeta').textContent = `${c.catName} • ${s.settings.vat ? 'VAT (12%)' : 'Non-VAT (3%)'}${s.settings.mdv ? (s.settings.camp ? ' • 5% Spike MDV' : ' • 4% MDV') : ''}`;
         const rows = [];
         rows.push(renderBreakdownRow('Original Listing Price', s.regOrderGross, s.regOrderGross));
-        rows.push(renderBreakdownRow('Campaign Price Discount', 0, -s.sellerDiscAmt));
+        const adjLabel = s.priceAdjustment > 0 ? 'Campaign Price Markup' : (s.mode === 'ref' ? 'Shopee Ref. Price Discount' : 'Campaign Price Discount');
+        rows.push(renderBreakdownRow(adjLabel, 0, s.priceAdjustment));
         if (s.voucher.voucherAmt > 0) {
           rows.push(renderBreakdownRow(`Stacked ${s.voucher.desc}`, 0, -s.voucher.voucherAmt));
         }
@@ -1081,7 +1212,10 @@
 
         rows.push(renderBreakdownRow('Shopee Order Payout (Take-Home)', r.takeHome, c.takeHome, { isBold: true }));
         rows.push(renderBreakdownRow('Total COGS & Extra Order Costs', r.cogs, c.cogs, { isNeg: true, invertDeltaColor: true }));
-        rows.push(renderBreakdownRow('Net Profit per Order', r.netProfit, c.netProfit, { isHighlight: true }));
+        rows.push(renderBreakdownRow('Actual Net Profit / Loss per Order', r.netProfit, c.netProfit, { isHighlight: true }));
+        if (s.qtyPerOrder > 1) {
+          rows.push(renderBreakdownRow('Actual Net Profit / Loss per Piece', r.netProfit / s.qtyPerOrder, c.netProfit / s.qtyPerOrder, { isBold: true }));
+        }
         rows.push(renderBreakdownRow('Net Profit Margin (%)', r.netMargin, c.netMargin, { isBold: true, isPct: true }));
 
         $('breakdownTableBody').innerHTML = rows.join('');
@@ -1095,12 +1229,7 @@
       function renderLadder(s) {
         $('ladderMetaBadge').textContent = s.settings.mdv && s.settings.camp ? '5% Spike Day MDV' : 'Campaign Fees';
         const tiers = [0, 5, 10, 15, 20, 25, 30, 35, 40, 50];
-        const rows = tiers.map(pct => {
-          const nomUnit = s.sellingPrice * (1 - pct / 100);
-          const sub = nomUnit * s.qtyPerOrder;
-          const afterV = applyVoucher(sub).afterVoucher;
-          const ev = evaluateCampaignOrder(afterV, s.totalCogsPerOrder, s.qtyPerOrder, s.settings, true);
-
+        const buildRow = (labelHtml, nomUnit, ev, isCurrent, extraRowCls = '') => {
           let statusHtml = '';
           let rowClass = '';
           if (ev.netProfit < -0.005) {
@@ -1116,12 +1245,11 @@
             statusHtml = '<span class="badge bg-info-subtle text-info-emphasis border border-info-subtle">Profitable</span>';
           }
 
-          const isCurrent = Math.abs(nomUnit - s.nominatedUnitPrice) < 0.5;
           const activeTag = isCurrent ? ' <span class="badge bg-primary ms-1">Active</span>' : '';
 
           return `
-            <tr class="${rowClass} ${isCurrent ? 'border-start border-4 border-primary' : ''}">
-              <td class="ps-3 fw-semibold">${pct === 0 ? '0% (No Discount)' : `${pct}% Off`}${activeTag}</td>
+            <tr class="${rowClass} ${extraRowCls} ${isCurrent ? 'border-start border-4 border-primary' : ''}">
+              <td class="ps-3 fw-semibold">${labelHtml}${activeTag}</td>
               <td class="text-end">${P(nomUnit)}/pc</td>
               <td class="text-end text-body-secondary">-${P(ev.totalDeductions)}</td>
               <td class="text-end">${P(ev.takeHome)}</td>
@@ -1130,6 +1258,22 @@
               <td class="text-center pe-3">${statusHtml}</td>
             </tr>
           `;
+        };
+
+        const rows = [];
+        if (s.hasRefPrice) {
+          const refLabel = `<span class="badge badge-shopee me-1">Shopee Ref.</span>${s.sellingPrice > 0 ? (s.refDiscPct >= 0 ? `${s.refDiscPct.toFixed(1)}% Off` : `+${Math.abs(s.refDiscPct).toFixed(1)}%`) : 'Suggested'}`;
+          rows.push(buildRow(refLabel, s.refSuggestedPrice, s.refEval, s.mode === 'ref', 'table-active'));
+        }
+
+        tiers.forEach(pct => {
+          const nomUnit = s.sellingPrice * (1 - pct / 100);
+          const sub = nomUnit * s.qtyPerOrder;
+          const afterV = applyVoucher(sub).afterVoucher;
+          const ev = evaluateCampaignOrder(afterV, s.totalCogsPerOrder, s.qtyPerOrder, s.settings, true);
+          const isCurrent = s.mode !== 'ref' && Math.abs(nomUnit - s.nominatedUnitPrice) < 0.5;
+          const label = pct === 0 ? '0% (No Discount)' : `${pct}% Off`;
+          rows.push(buildRow(label, nomUnit, ev, isCurrent));
         });
         $('sensitivityTableBody').innerHTML = rows.join('');
       }
@@ -1150,6 +1294,7 @@
         $('campPanelBadge').textContent = titles[activeCampaign][1];
 
         const dMode = document.querySelector('input[name="campDiscMode"]:checked').value;
+        $('campRefGroup').classList.toggle('d-none', dMode !== 'ref');
         $('campPctGroup').classList.toggle('d-none', dMode !== 'pct');
         $('campAmtGroup').classList.toggle('d-none', dMode !== 'amt');
         $('campPriceGroup').classList.toggle('d-none', dMode !== 'price');
@@ -1177,6 +1322,7 @@
             activeCampaign,
             baseCost: $('baseCost').value,
             sellingPrice: $('sellingPrice').value,
+            refSuggestedPrice: $('refSuggestedPrice').value,
             campDiscMode: document.querySelector('input[name="campDiscMode"]:checked').value,
             campDiscPct: $('campDiscPct').value,
             campDiscAmt: $('campDiscAmt').value,
@@ -1217,6 +1363,11 @@
 
           setVal('baseCost', st.baseCost);
           setVal('sellingPrice', st.sellingPrice);
+          if (st.refSuggestedPrice !== undefined) {
+            setVal('refSuggestedPrice', st.refSuggestedPrice);
+          } else if (st.sellingPrice) {
+            setVal('refSuggestedPrice', (Number(st.sellingPrice) * 0.85).toFixed(2));
+          }
           setVal('campDiscPct', st.campDiscPct);
           setVal('campDiscAmt', st.campDiscAmt);
           setVal('campNomPrice', st.campNomPrice);
@@ -1269,8 +1420,9 @@
         $('shRts').checked = cfg.shRts !== undefined ? Boolean(cfg.shRts) : Boolean(prof.platforms && prof.platforms.sh && prof.platforms.sh.optInRts);
         $('shFreeComm').checked = Boolean(prof.platforms && prof.platforms.sh && prof.platforms.sh.freeCommission);
 
+        let syncedSrp = 220;
         if (Number(cfg.srp) > 0) {
-          $('sellingPrice').value = Number(cfg.srp).toFixed(2);
+          syncedSrp = Number(cfg.srp);
         } else {
           const simRes = calc('sh', {
             cost: costVal,
@@ -1287,8 +1439,12 @@
             camp: $('camp').checked,
             freeCommission: { sh: $('shFreeComm').checked }
           });
-          $('sellingPrice').value = simRes.price.toFixed(2);
+          syncedSrp = simRes.price;
         }
+        $('sellingPrice').value = syncedSrp.toFixed(2);
+        const suggestedDefault = (syncedSrp * 0.85).toFixed(2);
+        $('refSuggestedPrice').value = suggestedDefault;
+        $('campNomPrice').value = suggestedDefault;
 
         updateOptionVisibility();
         render();
@@ -1310,7 +1466,8 @@
         activeCampaign = 'product';
         $('baseCost').value = 100;
         $('sellingPrice').value = 220;
-        $('campModePct').checked = true;
+        $('refSuggestedPrice').value = 185;
+        $('campModeRef').checked = true;
         $('campDiscPct').value = 15;
         $('campDiscAmt').value = 35;
         $('campNomPrice').value = 185;
